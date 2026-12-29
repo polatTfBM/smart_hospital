@@ -31,3 +31,15 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Gizli bilgiler ###
+.env
+.env.*
+!.env.example
+database.txt
+
+### Yedekler, günlükler ve işletim sistemi dosyaları ###
+yedek/
+*.dump
+*.log
+.DS_Store
