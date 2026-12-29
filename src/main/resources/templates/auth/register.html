@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hasta kaydı | Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="card card-wide">
+    <p class="brand">Smart Hospital</p>
+    <h1>Hasta kaydı</h1>
+    <p>Bu sayfa yalnızca hastalar içindir. Çalışan hesaplarını hastane yöneticisi açar.</p>
+
+    <form th:action="@{/register}" method="post" novalidate th:object="${form}">
+        <p class="notice notice-error" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}">Hata</p>
+        <div class="form-grid">
+            <div th:replace="~{fragments/form :: input('firstName', 'Ad', 'text', true, 'given-name')}"></div>
+            <div th:replace="~{fragments/form :: input('lastName', 'Soyad', 'text', true, 'family-name')}"></div>
+            <div th:replace="~{fragments/form :: input('nationalId', 'T.C. kimlik no', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('birthDate', 'Doğum tarihi', 'date', true, 'bday')}"></div>
+            <div class="form-field">
+                <label for="gender">Cinsiyet<span aria-hidden="true"> *</span></label>
+                <select th:field="*{gender}" th:errorclass="is-invalid" required aria-describedby="gender-error">
+                    <option value="">Seçiniz</option>
+                    <option th:each="option : ${ {'Kadın', 'Erkek', 'Diğer'} }" th:value="${option}" th:text="${option}"></option>
+                </select>
+                <div class="invalid-feedback" id="gender-error" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}">Hata</div>
+            </div>
+            <div th:replace="~{fragments/form :: input('phone', 'Telefon', 'tel', true, 'tel')}"></div>
+            <div th:replace="~{fragments/form :: input('email', 'E-posta', 'email', true, 'email')}"></div>
+            <div th:replace="~{fragments/form :: input('username', 'Kullanıcı adı', 'text', true, 'username')}"></div>
+            <div th:replace="~{fragments/form :: input('password', 'Parola (en az 8 karakter)', 'password', true, 'new-password')}"></div>
+            <div th:replace="~{fragments/form :: input('passwordRepeat', 'Parola tekrarı', 'password', true, 'new-password')}"></div>
+            <div class="form-field form-field-wide">
+                <label for="address">Adres (isteğe bağlı)</label>
+                <textarea rows="2" autocomplete="street-address" th:field="*{address}" th:errorclass="is-invalid" aria-describedby="address-error"></textarea>
+                <div class="invalid-feedback" id="address-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}">Hata</div>
+            </div>
+        </div>
+        <button type="submit">Kayıt ol</button>
+    </form>
+
+    <p class="card-link">Hesabınız var mı? <a th:href="@{/login}">Giriş yapın</a></p>
+    <p class="card-link">Hastanede kaydınız var mı? <a th:href="@{/activate}">Hesabınızı etkinleştirin</a></p>
+</main>
+</body>
+</html>

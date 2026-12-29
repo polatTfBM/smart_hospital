@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Şikâyetimi yaz', 'triage', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>Şikâyetinizi yazın</h1>
+            <p>Basit şikâyetlerde size uygun bölüm ve doktoru öneririz. Emin olamadığımız durumlarda danışma görevlimiz sizi yönlendirir.</p></div>
+    </div>
+    <th:block th:each="item : ${requests}" th:if="${item.pending and item.emergency}">
+        <div class="alert alert-danger" role="alert">
+            <h2 class="h5">Yazdıklarınız acil bir duruma işaret edebilir</h2>
+            <p>Hemen <a class="alert-link" href="tel:112">112 Acil Çağrı Merkezi'ni arayın</a> veya en yakın acil servise gidin. Randevu ya da yanıt beklemeyin.</p>
+            <p class="mb-0">Kendinize zarar vermeyi düşünüyorsanız yalnız kalmayın, 112'yi arayın ve güvendiğiniz birine haber verin.</p>
+        </div>
+    </th:block>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="@{/patient/triage}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <div th:replace="~{fragments/clinic :: longText('complaint', 'Şikâyetiniz', 4)}"></div>
+            <div th:replace="~{fragments/form :: input('durationDays', 'Kaç gündür sürüyor?', 'number', true, 'off')}"></div>
+            <div class="form-field">
+                <label class="form-label" for="severity">Ne kadar şiddetli?<span aria-hidden="true"> *</span></label>
+                <select class="form-select" th:field="*{severity}" th:errorclass="is-invalid" required aria-describedby="severity-error">
+                    <option value="">Seçiniz</option>
+                    <option value="Hafif">Hafif</option>
+                    <option value="Orta">Orta</option>
+                    <option value="Şiddetli">Şiddetli</option>
+                </select>
+                <div class="invalid-feedback" id="severity-error" th:if="${#fields.hasErrors('severity')}" th:errors="*{severity}">Hata</div>
+            </div>
+        </div>
+        <p class="form-text mt-3 mb-0">Örnek: "Boğazım ağrıyor ve yutkunmakta zorlanıyorum." Sonuç bir tanı değildir. Göğüs ağrısı, nefes darlığı, bilinç kaybı veya ağır kanama varsa bu formu doldurmadan 112'yi arayın.</p>
+        <div class="form-buttons"><button type="submit" class="btn btn-primary">Beni yönlendir</button></div>
+    </form>
+    <th:block th:if="${!requests.empty}">
+        <h2 class="section-title">Danışmaya iletilen başvurularım</h2>
+        <section class="panel">
+            <div class="table-responsive">
+                <table class="table data-table">
+                    <thead><tr><th scope="col">Tarih</th><th scope="col">Şikâyet</th><th scope="col">Durum</th><th scope="col">Sonuç</th><th scope="col" class="text-end">İşlemler</th></tr></thead>
+                    <tbody>
+                    <tr th:each="item : ${requests}">
+                        <th scope="row" class="text-nowrap" th:text="${#temporals.format(item.createdAt, 'dd.MM.yyyy HH:mm')}"></th>
+                        <td class="long-text" data-label="Şikâyet" th:text="${item.complaint}"></td>
+                        <td data-label="Durum"><span class="badge rounded-pill" th:classappend="${item.statusClass()}" th:text="${item.status}"></span></td>
+                        <td data-label="Sonuç" th:text="${item.resolutionNote ?: (item.pending ? 'Danışma görevlisi inceleyecek' : 'Randevunuz oluşturuldu')}"></td>
+                        <td class="text-end"><div class="row-actions">
+                            <a th:if="${item.appointmentId != null}" class="btn btn-sm btn-link" th:href="@{'/patient/appointments/' + ${item.appointmentId}}">Randevuyu aç</a>
+                            <form th:if="${item.pending}" method="post" th:action="@{/patient/triage/withdraw}"><button type="submit" class="btn btn-sm btn-link text-danger">Geri çek</button></form>
+                        </div></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </th:block>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Yönlendirme önerisi', 'triage', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/patient/triage}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Yeni şikâyet yaz</a>
+    <div class="page-head"><div><h1 th:text="${suggestion.departmentName} + ' bölümünü öneriyoruz'">Öneri</h1>
+        <p>Bu bir tanı değildir. Kesin değerlendirmeyi doktorunuz yapar.</p></div></div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Belirtilerinize uyan olası durum</dt><dd th:text="${assessment.condition}"></dd></div>
+            <div><dt>Anladığımız belirtiler</dt><dd th:text="${#strings.listJoin(assessment.symptoms, ', ')}"></dd></div>
+            <div><dt>Doktor</dt><dd th:text="${suggestion.doctorName} + ', ' + ${suggestion.specialization}"></dd></div>
+            <div><dt>En yakın boş saat</dt><dd th:text="${suggestion.dateLabel} + ' ' + ${suggestion.time}"></dd></div>
+        </dl>
+        <div class="form-buttons">
+            <form method="post" th:action="@{/patient/triage/forward}" th:object="${form}">
+                <input type="hidden" name="complaint" th:value="*{complaint}">
+                <input type="hidden" name="durationDays" th:value="*{durationDays}">
+                <input type="hidden" name="severity" th:value="*{severity}">
+                <button type="submit" class="btn btn-outline-secondary">Danışmaya ilet</button>
+            </form>
+            <a class="btn btn-outline-primary" th:href="@{/patient/appointments/new(doctorId=${suggestion.doctorId})}">Başka saat seç</a>
+            <form method="post" th:action="@{/patient/appointments}">
+                <input type="hidden" name="doctorId" th:value="${suggestion.doctorId}">
+                <input type="hidden" name="date" th:value="${suggestion.date.toString()}">
+                <input type="hidden" name="time" th:value="${suggestion.time.toString()}">
+                <input type="hidden" name="priorityId" th:value="${suggestion.priorityId}">
+                <input type="hidden" name="reason" th:value="${form.complaint}">
+                <button type="submit" class="btn btn-primary">Bu randevuyu onayla</button>
+            </form>
+        </div>
+    </section>
+    <p class="mt-3 text-body-secondary">Şikâyetiniz ağırlaşırsa veya göğüs ağrısı, nefes darlığı ya da bilinç kaybı olursa randevuyu beklemeden 112'yi arayın.</p>
+</main>
+</body>
+</html>

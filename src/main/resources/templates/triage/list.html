@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Şikâyet başvuruları', 'requests', ~{::main})}">
+<body>
+<main>
+    <div class="page-head"><div><h1>Şikâyet başvuruları</h1><p>Acil, ciddi veya belirsiz şikâyetleri inceleyin ve hastayı uygun doktora yönlendirin.</p></div></div>
+    <section class="panel">
+        <form class="list-toolbar" method="get" th:action="@{/appointments/requests}">
+            <div class="toolbar-filter">
+                <label class="form-label" for="status">Durum</label>
+                <select class="form-select" id="status" name="status" data-auto-submit>
+                    <option value="">Tümü</option>
+                    <option th:each="option : ${statuses}" th:value="${option}" th:text="${option}" th:selected="${option == status}"></option>
+                </select>
+            </div>
+            <noscript><button type="submit" class="btn btn-outline-primary">Filtrele</button></noscript>
+        </form>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr><th scope="col">Hasta</th><th scope="col">Şikâyet</th><th scope="col">Öncelik</th><th scope="col">Önerilen bölüm</th><th scope="col">Durum</th><th scope="col" class="text-end">İşlemler</th></tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row"><span th:text="${item.patientName}"></span><small class="d-block fw-normal text-body-secondary" th:text="${#temporals.format(item.createdAt, 'dd.MM.yyyy HH:mm')}"></small></th>
+                    <td data-label="Şikâyet" th:text="${#strings.abbreviate(item.complaint, 90)}"></td>
+                    <td data-label="Öncelik"><span class="badge rounded-pill" th:classappend="${item.urgencyClass()}" th:text="${item.urgency.databaseValue}"></span></td>
+                    <td data-label="Önerilen bölüm" th:text="${item.departmentName ?: 'Belirlenemedi'}"></td>
+                    <td data-label="Durum"><span class="badge rounded-pill" th:classappend="${item.statusClass()}" th:text="${item.status}"></span></td>
+                    <td class="text-end"><div class="row-actions"><a class="btn btn-sm btn-link" th:href="@{'/appointments/requests/' + ${item.id}}" th:text="${item.pending ? 'İncele' : 'Detay'}">İncele</a></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" class="empty-state"><strong>Bu durumda başvuru yok</strong><p>Yeni başvurular burada görünür.</p></div>
+        <div class="list-footer">
+            <span th:text="'Toplam ' + ${page.totalElements} + ' kayıt'">Toplam 0 kayıt</span>
+            <nav th:if="${page.totalPages > 1}" class="d-flex align-items-center gap-2" aria-label="Sayfalar">
+                <a th:unless="${page.first}" class="btn btn-outline-secondary" th:href="@{/appointments/requests(status=${status},page=${page.number - 1})}">Önceki</a>
+                <span th:text="${page.number + 1} + ' / ' + ${page.totalPages}">1 / 1</span>
+                <a th:unless="${page.last}" class="btn btn-outline-secondary" th:href="@{/appointments/requests(status=${status},page=${page.number + 1})}">Sonraki</a>
+            </nav>
+        </div>
+    </section>
+</main>
+</body>
+</html>

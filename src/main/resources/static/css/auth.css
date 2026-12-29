@@ -1,0 +1,155 @@
+/* Giriş, karşılama ve hata sayfalarının ortak görünümü */
+:root {
+    --navy: #12305c;
+    --blue: #1f5fbf;
+    --teal: #0f8b8d;
+    --text: #1f2a37;
+    --muted: #566273;
+    --border: #cfd8e3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: #f3f6fa;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+.card {
+    width: 100%;
+    max-width: 26rem;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(18, 48, 92, .1);
+}
+
+.brand {
+    margin: 0 0 1rem;
+    color: var(--teal);
+    font-weight: 700;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    color: var(--navy);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+label {
+    display: block;
+    margin: 1rem 0 .375rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: .7rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: .6rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+button,
+.button {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: .75rem 1rem;
+    border: 0;
+    border-radius: .6rem;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background: var(--navy);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+.button:focus-visible {
+    outline: 3px solid rgba(15, 139, 141, .45);
+    outline-offset: 2px;
+}
+
+.notice {
+    padding: .7rem .8rem;
+    border-radius: .6rem;
+}
+
+.notice-error {
+    background: #fdecec;
+    color: #8f1d1d;
+}
+
+.notice-success {
+    background: #e6f5f0;
+    color: #14573f;
+}
+
+.error-code {
+    margin: 0 0 .5rem;
+    color: var(--muted);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Hasta kaydı: masaüstünde iki, telefonda tek sütun */
+.card-wide {
+    max-width: 46rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    column-gap: 1.25rem;
+}
+
+.form-field-wide {
+    grid-column: 1 / -1;
+}
+
+.is-invalid {
+    border-color: #b3261e;
+}
+
+.invalid-feedback {
+    margin-top: .25rem;
+    color: #8f1d1d;
+    font-size: .875rem;
+}
+
+.card-link {
+    margin: 1.25rem 0 0;
+    text-align: center;
+}
+
+.card-link a {
+    color: var(--blue);
+    font-weight: 600;
+}

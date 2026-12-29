@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${id == null} ? 'Yeni randevu' : 'Randevu düzenle', 'appointments', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{${basePath}}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${id == null} ? 'Yeni randevu' : 'Randevu düzenle'">Randevu</h1></div>
+    <section th:if="${selection.requestId != null}" class="panel panel-form mb-3">
+        <h2 class="step-title">Hastanın şikâyeti</h2>
+        <p class="long-text" th:text="${triage.complaint}"></p>
+        <p class="mb-0 text-body-secondary long-text" th:text="${triage.evaluation}"></p>
+    </section>
+    <form class="panel panel-form" method="get" th:action="${id == null} ? @{${basePath} + '/new'} : @{${basePath} + '/' + ${id} + '/edit'}">
+        <h2 class="step-title">1. Doktor ve gün seçin</h2>
+        <div class="form-grid">
+            <input type="hidden" name="requestId" th:if="${selection.requestId != null}" th:value="${selection.requestId}">
+            <p th:if="${selection.requestId != null}" class="mb-0">Hasta: <strong th:text="${triage.patientName}"></strong></p>
+            <th:block th:if="${staff and id == null and selection.requestId == null}">
+                <div>
+                    <label class="form-label" for="patientSearch">Hasta ara</label>
+                    <div class="d-flex gap-2">
+                        <input class="form-control" type="search" id="patientSearch" name="patientSearch" th:value="${selection.patientSearch}" placeholder="Ad, soyad veya T.C. kimlik no">
+                        <button type="submit" class="btn btn-outline-primary"><svg th:replace="~{fragments/icon :: icon('search')}"></svg>Ara</button>
+                    </div>
+                    <p class="form-text mb-0" th:if="${#strings.isEmpty(selection.patientSearch) and selection.patientId == null}">Önce hastayı arayın, sonra listeden seçin.</p>
+                    <p class="form-text mb-0" th:if="${!#strings.isEmpty(selection.patientSearch) and options.patients.empty}">Eşleşen hasta bulunamadı.</p>
+                </div>
+            <div th:replace="~{fragments/clinic :: choice('patientId', 'Hasta', ${options.patients}, ${selection.patientId}, 'Seçiniz')}"></div>
+            </th:block>
+            <p th:if="${staff and id != null}" class="mb-0">Hasta: <strong th:each="patient : ${options.patients}" th:text="${patient.label}"></strong></p>
+            <div th:replace="~{fragments/clinic :: choice('departmentId', 'Bölüm', ${options.departments}, ${selection.departmentId}, 'Seçiniz')}"></div>
+            <div th:replace="~{fragments/clinic :: choice('doctorId', 'Doktor', ${options.doctors}, ${selection.doctorId}, 'Seçiniz')}"></div>
+            <div th:replace="~{fragments/clinic :: choice('date', 'Çalışma günü', ${options.dates}, ${selection.date}, 'Seçiniz')}"></div>
+        </div>
+        <p class="form-text" th:if="${selection.departmentId != null and options.doctors.empty}">Bu bölümde aktif doktor yok.</p>
+        <p class="form-text" th:if="${selection.doctorId != null and options.dates.empty}">Bu doktorun ileri tarihli müsait çalışma günü yok.</p>
+        <noscript><button type="submit" class="btn btn-outline-primary">Devam</button></noscript>
+    </form>
+    <form class="panel panel-form mt-3" method="post" novalidate th:object="${form}" th:action="${id == null} ? @{${basePath}} : @{${basePath} + '/' + ${id}}">
+        <h2 class="step-title">2. Saat seçip onaylayın</h2>
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <input type="hidden" name="patientId" th:if="${staff}" th:value="${selection.patientId}">
+        <input type="hidden" name="requestId" th:if="${selection.requestId != null}" th:value="${selection.requestId}">
+        <input type="hidden" name="doctorId" th:value="${selection.doctorId}">
+        <input type="hidden" name="date" th:value="${selection.date?.toString()}">
+            <p class="text-danger mb-0" th:if="${#fields.hasErrors('patientId')}" th:errors="*{patientId}">Hata</p>
+            <p class="text-danger mb-0" th:if="${#fields.hasErrors('requestId')}" th:errors="*{requestId}">Hata</p>
+            <p class="text-danger mb-0" th:if="${#fields.hasErrors('doctorId')}" th:errors="*{doctorId}">Hata</p>
+            <p class="text-danger mb-0" th:if="${#fields.hasErrors('date')}" th:errors="*{date}">Hata</p>
+        <p th:if="${selection.patientId == null or selection.date == null}" class="text-body-secondary">Boş saatler, yukarıdaki seçimler tamamlanınca burada görünür.</p>
+        <p th:if="${selection.patientId != null and selection.date != null and options.times.empty}">Bu günde boş saat kalmadı. Başka bir gün seçin.</p>
+        <th:block th:if="${!options.times.empty}">
+            <fieldset class="mb-3">
+                <legend class="form-label slot-legend" th:text="'Boş saatler (her randevu ' + ${options.slotMinutes} + ' dakika)'">Boş saatler</legend>
+                <div class="slot-grid">
+                    <th:block th:each="slot, row : ${options.times}">
+                        <input type="radio" class="btn-check" name="time" th:id="${'slot-' + row.index}" th:value="${slot}" th:checked="${form.time != null and slot == form.time.toString()}">
+                        <label class="btn btn-outline-primary" th:for="${'slot-' + row.index}" th:text="${slot}">09:00</label>
+                    </th:block>
+                </div>
+            <p class="text-danger mb-0" th:if="${#fields.hasErrors('time')}" th:errors="*{time}">Hata</p>
+            </fieldset>
+            <div class="form-grid">
+                <div th:replace="~{fragments/clinic :: selectField('priorityId', 'Öncelik', ${options.priorities})}"></div>
+                <div th:if="${id != null}" th:insert="~{fragments/clinic :: selectField('statusId', 'Durum', ${options.statuses})}"></div>
+                <div th:replace="~{fragments/clinic :: longText('reason', 'Randevu sebebi', 3)}"></div>
+            </div>
+            <div class="form-buttons">
+                <a class="btn btn-outline-secondary" th:href="@{${basePath}}">Vazgeç</a>
+                <button type="submit" class="btn btn-primary" th:text="${id == null} ? 'Randevuyu onayla' : 'Değişikliği kaydet'">Kaydet</button>
+            </div>
+        </th:block>
+    </form>
+</main>
+</body>
+</html>

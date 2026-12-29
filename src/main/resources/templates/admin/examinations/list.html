@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Tetkikler', 'examinations', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>Tetkikler</h1><p>Muayenelerde sonucu girilebilen tetkikleri yönetin.</p></div>
+        <a class="btn btn-primary" th:href="@{/admin/examinations/new}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Yeni tetkik</a>
+    </div>
+    <section class="panel">
+        <form th:replace="~{fragments/table :: search('/admin/examinations', 'Tetkik adı', 'Tür', ~{::#filterOptions})}"></form>
+        <th:block th:if="false"><th:block id="filterOptions">
+            <option value="">Tümü</option>
+            <option th:each="option : ${filterOptions}" th:value="${option}" th:text="${option}" th:selected="${option == query.filter}"></option>
+        </th:block></th:block>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/admin/examinations', 'name', 'Tetkik adı')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/admin/examinations', 'examinationType', 'Tür')}"></th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${item.examinationName}"></th>
+                    <td data-label="Tür" th:text="${item.examinationType}"></td>
+                    <td class="text-end"><div th:replace="~{fragments/table :: actions('/admin/examinations', ${item.examinationId}, ${item.examinationName}, true, true)}"></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/admin/examinations')}"></div>
+    </section>
+    <div th:insert="~{fragments/table :: deleteModal('Sonucu girilen tetkik silinmez.')}"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Yeni reçete', 'prescriptions', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{'/doctor/records/' + ${record.id}}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Muayeneye dön</a>
+    <div class="page-head"><div><h1>Yeni reçete</h1><p th:text="${record.patientName} + ', muayene ' + ${#temporals.format(record.examinationDate, 'dd.MM.yyyy HH:mm')}">Hasta</p></div></div>
+    <p th:if="${medications.empty}" class="alert alert-warning">İlaç kataloğu boş. Yönetici ilaç ekleyince reçete yazabilirsiniz.</p>
+    <form th:unless="${medications.empty}" class="panel panel-form" method="post" novalidate th:object="${form}" th:action="@{'/doctor/records/' + ${record.id} + '/prescriptions'}" id="prescriptionForm">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <p class="text-danger" th:if="${#fields.hasErrors('items')}" th:errors="*{items}">Hata</p>
+        <fieldset class="rx-item" th:each="entry, status : *{items}" th:with="row=${status.index}">
+            <legend class="step-title">İlaç <span data-row-number th:text="${row + 1}">1</span></legend>
+            <button type="button" class="btn btn-sm btn-link text-danger rx-remove" data-remove-item>Satırı çıkar</button>
+            <div class="form-grid">
+            <div class="form-field">
+                <label class="form-label" th:for="${'search' + row}">İlaç ara</label>
+                <input class="form-control" type="search" th:id="${'search' + row}" data-medication-search placeholder="İlaç adı veya etken madde" autocomplete="off">
+            </div>
+            <div class="form-field">
+                <label class="form-label" th:for="${'items' + row + '.medicationId'}">İlaç *</label>
+                <select class="form-select" th:field="*{items[__${row}__].medicationId}" th:errorclass="is-invalid" required>
+                    <option value="">Seçiniz</option>
+                    <option th:each="medication : ${medications}" th:value="${medication.medicationId}" th:text="${medication.medicationName} + ' (' + ${medication.activeIngredient} + ', ' + ${medication.dosageForm} + ')'"></option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('items[__${row}__].medicationId')}" th:errors="*{items[__${row}__].medicationId}">Hata</div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" th:for="${'items' + row + '.dosage'}">Doz *</label>
+                <input class="form-control" type="text" th:field="*{items[__${row}__].dosage}" th:errorclass="is-invalid" required maxlength="50">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('items[__${row}__].dosage')}" th:errors="*{items[__${row}__].dosage}">Hata</div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" th:for="${'items' + row + '.frequency'}">Kullanım sıklığı *</label>
+                <input class="form-control" type="text" th:field="*{items[__${row}__].frequency}" th:errorclass="is-invalid" required maxlength="50">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('items[__${row}__].frequency')}" th:errors="*{items[__${row}__].frequency}">Hata</div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" th:for="${'items' + row + '.durationDays'}">Süre (gün) *</label>
+                <input class="form-control" type="number" th:field="*{items[__${row}__].durationDays}" th:errorclass="is-invalid" required min="1" max="365">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('items[__${row}__].durationDays')}" th:errors="*{items[__${row}__].durationDays}">Hata</div>
+            </div>
+            <div class="form-field form-field-wide">
+                <label class="form-label" th:for="${'items' + row + '.instructions'}">Kullanım talimatı</label>
+                <textarea class="form-control" rows="2" th:field="*{items[__${row}__].instructions}" th:errorclass="is-invalid"></textarea>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('items[__${row}__].instructions')}" th:errors="*{items[__${row}__].instructions}">Hata</div>
+            </div>
+            </div>
+        </fieldset>
+        <button type="button" class="btn btn-outline-primary" id="addItem"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>İlaç ekle</button>
+        <div class="form-grid mt-3"><div th:replace="~{fragments/clinic :: longText('notes', 'Reçete notu', 2)}"></div></div>
+        <div class="form-buttons">
+            <a class="btn btn-outline-secondary" th:href="@{'/doctor/records/' + ${record.id}}">Vazgeç</a>
+            <button type="submit" class="btn btn-primary">Reçeteyi kaydet</button>
+        </div>
+    </form>
+    <script th:src="@{/js/prescription-form.js}" defer></script>
+</main>
+</body>
+</html>

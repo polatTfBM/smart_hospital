@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* Etiketli metin alanı; hata varsa altında gösterilir */-->
+<div th:fragment="input(field, label, type, required, autocomplete)" class="form-field">
+    <label class="form-label" th:for="${field}"><span th:text="${label}">Alan</span><span th:if="${required}" aria-hidden="true"> *</span></label>
+    <input class="form-control" th:type="${type}" th:field="*{__${field}__}" th:errorclass="is-invalid" th:required="${required}"
+           th:attr="autocomplete=${autocomplete},aria-invalid=${#fields.hasErrors('__${field}__')},aria-describedby=${field + '-error'}">
+    <div class="invalid-feedback" th:id="${field + '-error'}" th:if="${#fields.hasErrors('__${field}__')}" th:errors="*{__${field}__}">Hata</div>
+</div>
+
+<div th:fragment="buttons(path)" class="form-buttons">
+    <a class="btn btn-outline-secondary" th:href="@{${path}}">Vazgeç</a>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</div>
+
+<div th:fragment="globalErrors" th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger" role="alert">
+    <p class="mb-0" th:each="error : ${#fields.globalErrors()}" th:text="${error}">Hata</p>
+</div>
+</body>
+</html>

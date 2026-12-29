@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Reçete detayı', 'prescriptions', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{${basePath}}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="'Reçete ' + ${item.id}">Reçete</h1>
+        <a class="btn btn-outline-primary" th:href="@{(${logStatuses} != null ? '/patient' : '/doctor') + '/records/' + ${item.recordId}}"><svg th:replace="~{fragments/icon :: icon('clipboard-list')}"></svg>Muayeneyi aç</a></div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Hasta</dt><dd th:text="${item.patientName}"></dd></div>
+            <div><dt>Doktor</dt><dd th:text="${item.doctorName} + ', ' + ${item.departmentName}"></dd></div>
+            <div><dt>Tarih</dt><dd th:text="${#temporals.format(item.date, 'dd.MM.yyyy HH:mm')}"></dd></div>
+            <div class="form-field-wide"><dt>Not</dt><dd class="long-text" th:text="${item.notes} ?: 'Belirtilmedi'"></dd></div>
+        </dl>
+    </section>
+    <h2 class="section-title">İlaçlar</h2>
+    <section class="panel"><div class="table-responsive">
+        <table class="table data-table">
+            <thead><tr><th scope="col">İlaç</th><th scope="col">Etken madde</th><th scope="col">Doz</th><th scope="col">Sıklık</th><th scope="col">Süre</th><th scope="col">Talimat</th></tr></thead>
+            <tbody><tr th:each="line : ${item.items}">
+                <th scope="row" th:text="${line.medicationName} + ' (' + ${line.dosageForm} + ')'"></th>
+                <td data-label="Etken madde" th:text="${line.activeIngredient}"></td>
+                <td data-label="Doz" th:text="${line.dosage}"></td>
+                <td data-label="Sıklık" th:text="${line.frequency}"></td>
+                <td data-label="Süre" th:text="${line.durationDays} + ' gün'"></td>
+                <td data-label="Talimat" th:text="${line.instructions} ?: 'Belirtilmedi'"></td>
+            </tr></tbody>
+        </table></div>
+    </section>
+    <h2 class="section-title">İlaç kullanım geçmişi</h2>
+    <section class="panel">
+        <form th:if="${logStatuses}" class="list-toolbar" method="post" th:action="@{${basePath} + '/' + ${item.id} + '/logs'}">
+            <div class="toolbar-search"><label class="form-label" for="itemId">İlaç</label>
+                <select class="form-select" id="itemId" name="itemId" required>
+                    <option th:each="line : ${item.items}" th:value="${line.id}" th:text="${line.medicationName} + ', ' + ${line.dosage}"></option></select></div>
+            <div class="toolbar-filter"><label class="form-label" for="status">Durum</label>
+                <select class="form-select" id="status" name="status" required>
+                    <option th:each="option : ${logStatuses}" th:value="${option}" th:text="${option}"></option></select></div>
+            <div class="toolbar-search"><label class="form-label" for="logNotes">Not (isteğe bağlı)</label>
+                <input class="form-control" type="text" id="logNotes" name="notes" maxlength="500"></div>
+            <button type="submit" class="btn btn-primary">Kullanımı kaydet</button>
+        </form>
+        <p th:if="${item.logs.empty}" class="p-3 mb-0 text-body-secondary">Kullanım kaydı yok.</p>
+        <div th:unless="${item.logs.empty}" class="table-responsive"><table class="table data-table">
+            <thead><tr><th scope="col">Zaman</th><th scope="col">İlaç</th><th scope="col">Durum</th><th scope="col">Not</th></tr></thead>
+            <tbody><tr th:each="log : ${item.logs}">
+                <th scope="row" th:text="${#temporals.format(log.takenAt, 'dd.MM.yyyy HH:mm')}"></th>
+                <td data-label="İlaç" th:text="${log.medicationName}"></td>
+                <td data-label="Durum" th:text="${log.status}"></td>
+                <td data-label="Not" th:text="${log.notes} ?: 'Yok'"></td>
+            </tr></tbody></table></div>
+    </section>
+</main>
+</body>
+</html>

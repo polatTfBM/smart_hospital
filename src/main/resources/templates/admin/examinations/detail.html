@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${item.examinationName}, 'examinations', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/admin/examinations}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head">
+        <h1 th:text="${item.examinationName}">Kayıt</h1>
+        <a class="btn btn-primary" th:href="@{'/admin/examinations/' + ${item.examinationId} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a>
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Tetkik adı</dt><dd th:text="${item.examinationName}"></dd></div>
+            <div><dt>Tür</dt><dd th:text="${item.examinationType}"></dd></div>
+            <div><dt>Açıklama</dt><dd th:text="${item.description} ?: 'Belirtilmedi'"></dd></div>
+        </dl>
+    </section>
+</main>
+</body>
+</html>

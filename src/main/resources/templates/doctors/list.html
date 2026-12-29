@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page('Doktorlar', 'doctors', ~{::main})}">
+<body>
+<main th:with="canEdit=${#authorization.expression('hasRole(''ADMIN'')')},canDelete=${#authorization.expression('hasRole(''ADMIN'')')}">
+    <div class="page-head">
+        <div><h1>Doktorlar</h1><p>Doktorları bölüm ve uzmanlık bilgileriyle görün.</p></div>
+        <a th:if="${canEdit}" class="btn btn-primary" th:href="@{/doctors/new}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Yeni doktor</a>
+    </div>
+    <section class="panel">
+        <form th:replace="~{fragments/table :: search('/doctors', 'Doktor adı veya uzmanlık', 'Bölüm', ~{::#filterOptions})}"></form>
+        <th:block th:if="false"><th:block id="filterOptions">
+            <option value="">Tümü</option>
+            <option th:each="department : ${departments}" th:value="${department.departmentId}" th:text="${department.departmentName}" th:selected="${#strings.toString(department.departmentId) == query.filter}"></option>
+        </th:block></th:block>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/doctors', 'name', 'Ad soyad')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/doctors', 'department', 'Bölüm')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/doctors', 'specialization', 'Uzmanlık')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/doctors', 'phone', 'Telefon')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/doctors', 'username', 'Kullanıcı adı')}"></th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${item.fullName}"></th>
+                    <td data-label="Bölüm" th:text="${item.departmentName}"></td>
+                    <td data-label="Uzmanlık" th:text="${item.specialization}"></td>
+                    <td data-label="Telefon" th:text="${item.phone} ?: 'Belirtilmedi'"></td>
+                    <td data-label="Kullanıcı adı" th:text="${item.username}"></td>
+                    <td class="text-end"><div th:replace="~{fragments/table :: actions('/doctors', ${item.id}, ${item.fullName}, ${canEdit}, ${canDelete})}"></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/doctors')}"></div>
+    </section>
+    <div th:if="${canDelete}" th:insert="~{fragments/table :: deleteModal('Doktorun giriş hesabı pasifleştirilir. Randevusu, çalışma saati veya tıbbi kaydı olan doktor silinmez.')}"></div>
+</main>
+</body>
+</html>

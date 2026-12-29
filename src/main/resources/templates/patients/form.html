@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page(${id == null} ? 'Yeni hasta' : 'Hasta düzenle', 'patients', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/patients}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${id == null} ? 'Yeni hasta' : 'Hasta düzenle'">Hasta</h1></div>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="${id == null} ? @{/patients} : @{'/patients/' + ${id}}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <div th:replace="~{fragments/form :: input('firstName', 'Ad', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('lastName', 'Soyad', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('nationalId', 'T.C. kimlik no', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('birthDate', 'Doğum tarihi', 'date', true, 'off')}"></div>
+            <div class="form-field">
+                <label class="form-label" for="gender">Cinsiyet<span aria-hidden="true"> *</span></label>
+                <select class="form-select" th:field="*{gender}" th:errorclass="is-invalid" required aria-describedby="gender-error">
+                    <option value="">Seçiniz</option>
+                    <option th:each="option : ${ {'Kadın', 'Erkek', 'Diğer'} }" th:value="${option}" th:text="${option}"></option>
+                </select>
+                <div class="invalid-feedback" id="gender-error" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}">Hata</div>
+            </div>
+            <div th:replace="~{fragments/form :: input('phone', 'Telefon', 'tel', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('email', 'E-posta', 'email', false, 'off')}"></div>
+            <div class="form-field form-field-wide">
+                <label class="form-label" for="address">Adres</label>
+                <textarea class="form-control" rows="3" th:field="*{address}" th:errorclass="is-invalid" aria-describedby="address-error"></textarea>
+                <div class="invalid-feedback" id="address-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}">Hata</div>
+            </div>
+        </div>
+        <div th:replace="~{fragments/form :: buttons('/patients')}"></div>
+    </form>
+</main>
+</body>
+</html>

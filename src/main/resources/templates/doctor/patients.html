@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Hastalarım', 'patients', ~{::main})}">
+<body>
+<main>
+    <div class="page-head"><div><h1>Hastalarım</h1><p>Randevusu veya muayenesi sizde olan hastalar.</p></div></div>
+    <section class="panel">
+        <form th:replace="~{fragments/table :: search('/doctor/patients', 'Ad, soyad veya T.C. kimlik no', 'Cinsiyet', ~{::#filterOptions})}"></form>
+        <th:block th:if="false"><th:block id="filterOptions">
+            <option value="">Tümü</option>
+            <option th:each="option : ${ {'Kadın', 'Erkek', 'Diğer'} }" th:value="${option}" th:text="${option}" th:selected="${option == query.filter}"></option>
+        </th:block></th:block>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/doctor/patients', 'name', 'Ad soyad')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/doctor/patients', 'birthDate', 'Doğum tarihi')}"></th>
+                    <th scope="col">Cinsiyet</th><th scope="col">Telefon</th><th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${item.fullName}"></th>
+                    <td data-label="Doğum tarihi" th:text="${#temporals.format(item.birthDate, 'dd.MM.yyyy')}"></td>
+                    <td data-label="Cinsiyet" th:text="${item.gender}"></td>
+                    <td data-label="Telefon" th:text="${item.phone}"></td>
+                    <td class="text-end"><div class="row-actions"><a class="btn btn-sm btn-link" th:href="@{'/doctor/patients/' + ${item.id}}">Hasta geçmişi</a></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/doctor/patients')}"></div>
+    </section>
+</main>
+</body>
+</html>

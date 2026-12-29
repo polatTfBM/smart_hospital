@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${item.diagnosisCode}, 'diagnoses', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/admin/diagnoses}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head">
+        <h1 th:text="${item.diagnosisCode}">Kayıt</h1>
+        <a class="btn btn-primary" th:href="@{'/admin/diagnoses/' + ${item.diagnosisId} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a>
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Tanı kodu</dt><dd th:text="${item.diagnosisCode}"></dd></div>
+            <div><dt>Tanı adı</dt><dd th:text="${item.diagnosisName}"></dd></div>
+            <div><dt>Açıklama</dt><dd th:text="${item.description} ?: 'Belirtilmedi'"></dd></div>
+        </dl>
+    </section>
+</main>
+</body>
+</html>

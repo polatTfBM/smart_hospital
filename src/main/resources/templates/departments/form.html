@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page(${id == null} ? 'Yeni bölüm' : 'Bölüm düzenle', 'departments', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/departments}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${id == null} ? 'Yeni bölüm' : 'Bölüm düzenle'">Bölüm</h1></div>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="${id == null} ? @{/departments} : @{'/departments/' + ${id}}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <div th:replace="~{fragments/form :: input('departmentName', 'Bölüm adı', 'text', true, 'off')}"></div>
+            <div class="form-field form-field-wide">
+                <label class="form-label" for="description">Açıklama</label>
+                <textarea class="form-control" rows="3" th:field="*{description}" th:errorclass="is-invalid" aria-describedby="description-error"></textarea>
+                <div class="invalid-feedback" id="description-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Hata</div>
+            </div>
+        </div>
+        <div th:replace="~{fragments/form :: buttons('/departments')}"></div>
+    </form>
+</main>
+</body>
+</html>

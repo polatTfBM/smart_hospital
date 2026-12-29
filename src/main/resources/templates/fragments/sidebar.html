@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<aside th:fragment="sidebar(active)" id="sidebar" class="app-sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Ana menü">
+    <div class="d-flex align-items-center gap-2 brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#19A3A3"/><path d="M16 8v16M8 16h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        <strong class="flex-grow-1">Smart Hospital</strong>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Menüyü kapat"></button>
+    </div>
+    <nav class="nav flex-column gap-1">
+        <a class="nav-link" th:href="@{/}" th:classappend="${active == 'home'} ? 'active'" th:attr="aria-current=${active == 'home'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('house')}"></svg>Ana sayfa</a>
+        <th:block sec:authorize="hasAnyRole('ADMIN', 'RECEPTIONIST')">
+        <a class="nav-link" th:href="@{/patients}" th:classappend="${active == 'patients'} ? 'active'" th:attr="aria-current=${active == 'patients'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('users')}"></svg>Hastalar</a>
+        <a class="nav-link" th:href="@{/doctors}" th:classappend="${active == 'doctors'} ? 'active'" th:attr="aria-current=${active == 'doctors'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('stethoscope')}"></svg>Doktorlar</a>
+        <a class="nav-link" th:href="@{/departments}" th:classappend="${active == 'departments'} ? 'active'" th:attr="aria-current=${active == 'departments'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('building-2')}"></svg>Bölümler</a>
+        <a class="nav-link" th:href="@{/appointments}" th:classappend="${active == 'appointments'} ? 'active'" th:attr="aria-current=${active == 'appointments'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('calendar-days')}"></svg>Randevular</a>
+        <a class="nav-link" th:href="@{/appointments/requests}" th:classappend="${active == 'requests'} ? 'active'" th:attr="aria-current=${active == 'requests'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('clipboard-list')}"></svg>Şikâyet başvuruları</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('ADMIN')">
+        <a class="nav-link" th:href="@{/admin/schedules}" th:classappend="${active == 'schedules'} ? 'active'" th:attr="aria-current=${active == 'schedules'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('clock')}"></svg>Çalışma saatleri</a>
+        <a class="nav-link" th:href="@{/admin/medications}" th:classappend="${active == 'medications'} ? 'active'" th:attr="aria-current=${active == 'medications'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('pill')}"></svg>İlaçlar</a>
+        <a class="nav-link" th:href="@{/admin/diagnoses}" th:classappend="${active == 'diagnoses'} ? 'active'" th:attr="aria-current=${active == 'diagnoses'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('clipboard-list')}"></svg>Tanılar</a>
+        <a class="nav-link" th:href="@{/admin/examinations}" th:classappend="${active == 'examinations'} ? 'active'" th:attr="aria-current=${active == 'examinations'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('flask-conical')}"></svg>Tetkikler</a>
+        <a class="nav-link" th:href="@{/admin/users}" th:classappend="${active == 'users'} ? 'active'" th:attr="aria-current=${active == 'users'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('circle-user')}"></svg>Kullanıcılar</a>
+        <a class="nav-link" th:href="@{/admin/roles}" th:classappend="${active == 'roles'} ? 'active'" th:attr="aria-current=${active == 'roles'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('shield-check')}"></svg>Roller</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('DOCTOR')">
+        <a class="nav-link" th:href="@{/doctor/appointments}" th:classappend="${active == 'appointments'} ? 'active'" th:attr="aria-current=${active == 'appointments'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('calendar-days')}"></svg>Randevularım</a>
+        <a class="nav-link" th:href="@{/doctor/patients}" th:classappend="${active == 'patients'} ? 'active'" th:attr="aria-current=${active == 'patients'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('users')}"></svg>Hastalarım</a>
+        <a class="nav-link" th:href="@{/doctor/records}" th:classappend="${active == 'records'} ? 'active'" th:attr="aria-current=${active == 'records'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('clipboard-list')}"></svg>Muayeneler</a>
+        <a class="nav-link" th:href="@{/doctor/prescriptions}" th:classappend="${active == 'prescriptions'} ? 'active'" th:attr="aria-current=${active == 'prescriptions'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('pill')}"></svg>Reçeteler</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('PATIENT')">
+        <a class="nav-link" th:href="@{/patient/triage}" th:classappend="${active == 'triage'} ? 'active'" th:attr="aria-current=${active == 'triage'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('stethoscope')}"></svg>Şikâyetimi yaz</a>
+        <a class="nav-link" th:href="@{/patient/appointments}" th:classappend="${active == 'appointments'} ? 'active'" th:attr="aria-current=${active == 'appointments'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('calendar-days')}"></svg>Randevularım</a>
+        <a class="nav-link" th:href="@{/patient/records}" th:classappend="${active == 'records'} ? 'active'" th:attr="aria-current=${active == 'records'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('clipboard-list')}"></svg>Muayenelerim</a>
+        <a class="nav-link" th:href="@{/patient/results}" th:classappend="${active == 'results'} ? 'active'" th:attr="aria-current=${active == 'results'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('flask-conical')}"></svg>Tetkik sonuçlarım</a>
+        <a class="nav-link" th:href="@{/patient/prescriptions}" th:classappend="${active == 'prescriptions'} ? 'active'" th:attr="aria-current=${active == 'prescriptions'} ? 'page'">
+            <svg th:replace="~{fragments/icon :: icon('pill')}"></svg>Reçetelerim</a>
+        </th:block>
+    </nav>
+</aside>
+</body>
+</html>

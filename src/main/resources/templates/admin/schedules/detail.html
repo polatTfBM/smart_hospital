@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Çalışma aralığı', 'schedules', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/admin/schedules}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${item.doctorName}">Doktor</h1>
+        <a class="btn btn-primary" th:href="@{'/admin/schedules/' + ${item.id} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a></div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Bölüm</dt><dd th:text="${item.departmentName}"></dd></div>
+            <div><dt>Gün</dt><dd th:text="${item.dateLabel}"></dd></div>
+            <div><dt>Saat aralığı</dt><dd th:text="${item.startTime} + ' - ' + ${item.endTime}"></dd></div>
+            <div><dt>Durum</dt><dd th:text="${item.available} ? 'Müsait' : 'Kapalı'"></dd></div>
+        </dl>
+    </section>
+</main>
+</body>
+</html>

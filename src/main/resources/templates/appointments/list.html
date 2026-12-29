@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Randevular', 'appointments', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>Randevular</h1><p>Randevuları arayın, oluşturun, taşıyın ve iptal edin.</p></div>
+        <div class="head-actions"><a class="btn btn-outline-primary" th:href="@{/appointments/requests}"><svg th:replace="~{fragments/icon :: icon('clipboard-list')}"></svg><span th:text="'Şikâyet başvuruları (' + ${pendingRequests} + ')'">Şikâyet başvuruları</span></a>
+            <a class="btn btn-outline-primary" th:href="@{${basePath} + '/calendar'}"><svg th:replace="~{fragments/icon :: icon('calendar-days')}"></svg>Takvim</a>
+            <a class="btn btn-primary" th:href="@{/appointments/new}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Yeni randevu</a></div>
+    </div>
+    <section class="panel" th:with="canDelete=${#authorization.expression('hasRole(''ADMIN'')')}">
+        <form class="list-toolbar" method="get" th:action="@{${basePath}}" role="search">
+            <div th:replace="~{fragments/clinic :: appointmentSearch('Hasta, doktor veya T.C. kimlik no')}"></div>
+            <div class="toolbar-filter">
+                <label class="form-label" for="departmentId">Bölüm</label>
+                <select class="form-select" id="departmentId" name="departmentId" data-auto-submit>
+                    <option value="">Tümü</option>
+                    <option th:each="department : ${departments}" th:value="${department.departmentId}" th:text="${department.departmentName}" th:selected="${department.departmentId == query.departmentId}"></option>
+                </select>
+            </div>
+            <div th:replace="~{fragments/clinic :: choice('doctorId', 'Doktor', ${doctors}, ${query.doctorId}, 'Tümü')}"></div>
+            <div th:replace="~{fragments/clinic :: choice('priorityId', 'Öncelik', ${priorities}, ${query.priorityId}, 'Tümü')}"></div>
+            <div th:replace="~{fragments/clinic :: choice('statusId', 'Durum', ${statuses}, ${query.statusId}, 'Tümü')}"></div>
+            <div th:replace="~{fragments/clinic :: dateFilter}"></div>
+            <th:block th:replace="~{fragments/clinic :: searchButtons}"></th:block>
+        </form>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/clinic :: dateHeader}"></th>
+                    <th scope="col">Hasta</th>
+                    <th scope="col">Doktor</th>
+                    <th scope="col">Öncelik</th><th scope="col">Durum</th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" class="text-nowrap" th:text="${#temporals.format(item.date, 'dd.MM.yyyy')} + ' ' + ${item.time}"></th>
+                    <td data-label="Hasta" th:text="${item.patientName}"></td>
+                    <td data-label="Doktor" th:text="${item.doctorName} + ', ' + ${item.departmentName}"></td>
+                    <td data-label="Öncelik" th:text="${item.priorityName}"></td>
+                    <td data-label="Durum"><span th:replace="~{fragments/clinic :: status(${item})}"></span></td>
+                    <td class="text-end"><div class="row-actions">
+                        <a class="btn btn-sm btn-link" th:href="@{${basePath} + '/' + ${item.id}}">Detay</a>
+                        <a th:if="${item.open}" class="btn btn-sm btn-link" th:href="@{${basePath} + '/' + ${item.id} + '/edit'}">Düzenle</a>
+                        <th:block th:if="${item.open}"><button th:replace="~{fragments/clinic :: cancelButton(${basePath}, ${item})}"></button></th:block>
+                        <button th:if="${canDelete and !item.completed}" type="button" class="btn btn-sm btn-link text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                th:attr="data-delete-url=@{${basePath} + '/' + ${item.id} + '/delete'},data-name=${item.patientName + ', ' + item.dateLabel + ' ' + item.time.toString()}">Sil</button>
+                    </div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/clinic :: appointmentPager}"></div>
+    </section>
+    <div th:replace="~{fragments/clinic :: cancelModal}"></div>
+    <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}" th:insert="~{fragments/table :: deleteModal('Muayenesi yapılmış randevu silinmez. Randevuyu geçmişte tutmak için silmek yerine iptal edin.')}"></div>
+</main>
+</body>
+</html>

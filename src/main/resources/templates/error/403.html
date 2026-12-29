@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bu sayfaya erişim yetkiniz yok | Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="card">
+    <p class="brand">Smart Hospital</p>
+    <p class="error-code">403</p>
+    <h1>Bu sayfaya erişim yetkiniz yok</h1>
+    <p>Farklı bir yetki gerekiyorsa sistem yöneticinize başvurun.</p>
+    <a class="button" th:href="@{/}">Panele dön</a>
+</main>
+</body>
+</html>

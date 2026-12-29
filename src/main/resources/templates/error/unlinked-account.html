@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Hesap bağlı değil', 'home', ~{::main})}">
+<body>
+<main>
+    <div class="page-head"><h1>Hesabınız henüz bağlı değil</h1></div>
+    <section class="panel panel-form">
+        <p th:text="${message}">Hesap bağlı değil.</p>
+        <p class="mb-0">Kayıtlarınızı görebilmek için hastane yöneticisinden hesabınızı bağlamasını isteyin.</p>
+    </section>
+</main>
+</body>
+</html>

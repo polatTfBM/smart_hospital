@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${appointment != null} ? 'Yeni muayene' : 'Muayene düzenle', 'records', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="${appointment != null} ? @{/doctor/appointments} : @{'/doctor/records/' + ${id}}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Geri dön</a>
+    <div class="page-head"><div><h1 th:text="${appointment != null} ? 'Yeni muayene' : 'Muayene düzenle'">Muayene</h1>
+        <p th:if="${appointment != null}" th:text="${appointment.patientName} + ', ' + ${appointment.dateLabel} + ' ' + ${appointment.time}">Hasta</p></div></div>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="${appointment != null} ? @{'/doctor/appointments/' + ${appointment.id} + '/record'} : @{'/doctor/records/' + ${id}}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <p th:if="${appointment != null and appointment.reason != null}">Randevu sebebi: <strong th:text="${appointment.reason}">Sebep</strong></p>
+        <div class="form-grid">
+            <div th:replace="~{fragments/clinic :: longText('symptoms', 'Hastanın şikayeti *', 3)}"></div>
+            <div th:replace="~{fragments/clinic :: longText('examinationNotes', 'Muayene notları', 6)}"></div>
+            <div class="form-check form-field-wide ms-1">
+                <input type="checkbox" class="form-check-input" th:field="*{followUpRequired}">
+                <label class="form-check-label" for="followUpRequired1">Hasta takip gerektiriyor</label>
+            </div>
+        </div>
+        <p class="form-text" th:if="${appointment != null}">Kaydedince randevu tamamlanır. Tanı, tetkik sonucu ve reçeteyi sonraki ekranda eklersiniz.</p>
+        <div class="form-buttons">
+            <a class="btn btn-outline-secondary" th:href="${appointment != null} ? @{/doctor/appointments} : @{'/doctor/records/' + ${id}}">Vazgeç</a>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

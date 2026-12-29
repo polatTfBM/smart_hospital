@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Randevu takvimi', 'appointments', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{${basePath}}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1>Randevu takvimi</h1>
+        <div class="head-actions">
+            <a class="btn btn-outline-secondary" th:href="@{${basePath} + '/calendar'(day=${day.minusWeeks(1).toString()},doctorId=${doctorId})}">Önceki hafta</a>
+            <a class="btn btn-outline-secondary" th:href="@{${basePath} + '/calendar'(doctorId=${doctorId})}">Bugün</a>
+            <a class="btn btn-outline-secondary" th:href="@{${basePath} + '/calendar'(day=${day.plusWeeks(1).toString()},doctorId=${doctorId})}">Sonraki hafta</a>
+        </div>
+    </div>
+    <section class="panel">
+        <form th:if="${doctors}" class="list-toolbar" method="get" th:action="@{${basePath} + '/calendar'}">
+            <input type="hidden" name="day" th:value="${day.toString()}">
+            <div th:replace="~{fragments/clinic :: choice('doctorId', 'Doktor', ${doctors}, ${doctorId}, 'Tümü')}"></div>
+            <noscript><button type="submit" class="btn btn-outline-primary">Göster</button></noscript>
+        </form>
+        <div class="week-grid">
+            <section th:each="column : ${days}" class="week-day" th:classappend="${column.today} ? 'week-today'">
+                <h2 th:text="${column.label}">Gün</h2>
+                <p th:if="${column.appointments.empty}">Randevu yok</p>
+                <a th:each="item : ${column.appointments}" class="week-item" th:href="@{${basePath} + '/' + ${item.id}}">
+                    <strong th:text="${item.time}">09:00</strong> <span th:text="${item.patientName}">Hasta</span>
+                    <small th:if="${doctors}" th:text="${item.doctorName}">Doktor</small>
+                    <span th:replace="~{fragments/clinic :: status(${item})}"></span></a>
+            </section>
+        </div>
+    </section>
+</main>
+</body>
+</html>

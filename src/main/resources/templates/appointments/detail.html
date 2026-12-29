@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Randevu detayı', 'appointments', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{${basePath}}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1>Randevu detayı</h1>
+        <div class="head-actions">
+            <a th:if="${basePath == '/appointments' and item.open}" class="btn btn-primary" th:href="@{'/appointments/' + ${item.id} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a>
+            <a th:if="${basePath == '/doctor/appointments' and (item.open or item.completed)}" class="btn btn-primary" th:href="@{'/doctor/appointments/' + ${item.id} + '/record'}" th:text="${item.completed} ? 'Muayeneyi aç' : 'Muayene et'">Muayene et</a>
+            <th:block th:if="${basePath != '/doctor/appointments' and item.open}"><button th:replace="~{fragments/clinic :: cancelButton(${basePath}, ${item})}"></button></th:block>
+        </div>
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Hasta</dt><dd th:text="${item.patientName}"></dd></div>
+            <div><dt>Doktor</dt><dd th:text="${item.doctorName}"></dd></div>
+            <div><dt>Bölüm</dt><dd th:text="${item.departmentName}"></dd></div>
+            <div><dt>Tarih ve saat</dt><dd th:text="${item.dateLabel} + ' ' + ${item.time}"></dd></div>
+            <div><dt>Öncelik</dt><dd th:text="${item.priorityName}"></dd></div>
+            <div><dt>Durum</dt><dd><span th:replace="~{fragments/clinic :: status(${item})}"></span></dd></div>
+            <div><dt>Randevu sebebi</dt><dd th:text="${item.reason} ?: 'Belirtilmedi'"></dd></div>
+            <div><dt>Oluşturulma</dt><dd th:text="${#temporals.format(item.createdAt, 'dd.MM.yyyy HH:mm')}"></dd></div>
+        </dl>
+    </section>
+    <div th:replace="~{fragments/clinic :: cancelModal}"></div>
+</main>
+</body>
+</html>

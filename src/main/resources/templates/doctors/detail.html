@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page(${doctor.fullName}, 'doctors', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/doctors}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head">
+        <h1 th:text="${doctor.fullName}">Kayıt</h1>
+        <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}" class="btn btn-primary" th:href="@{'/doctors/' + ${doctor.id} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a>
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Bölüm</dt><dd th:text="${doctor.departmentName}"></dd></div>
+            <div><dt>Uzmanlık</dt><dd th:text="${doctor.specialization}"></dd></div>
+            <div><dt>Telefon</dt><dd th:text="${doctor.phone} ?: 'Belirtilmedi'"></dd></div>
+            <div><dt>Kullanıcı adı</dt><dd th:text="${doctor.username}"></dd></div>
+            <div><dt>E-posta</dt><dd th:text="${doctor.email}"></dd></div>
+            <div><dt>Hesap durumu</dt><dd th:text="${doctor.accountActive} ? 'Aktif' : 'Pasif'"></dd></div>
+        </dl>
+    </section>
+</main>
+</body>
+</html>

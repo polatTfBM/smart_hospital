@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Tanılar', 'diagnoses', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>Tanılar</h1><p>Muayenelerde seçilebilen tanıları yönetin.</p></div>
+        <a class="btn btn-primary" th:href="@{/admin/diagnoses/new}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Yeni tanı</a>
+    </div>
+    <section class="panel">
+        <form th:replace="~{fragments/table :: search('/admin/diagnoses', 'Tanı kodu veya adı', 'Kullanım', ~{::#filterOptions})}"></form>
+        <th:block th:if="false"><th:block id="filterOptions">
+            <option value="">Tümü</option>
+            <option value="used" th:selected="${query.filter == 'used'}">Muayenede kullanılan</option>
+            <option value="unused" th:selected="${query.filter == 'unused'}">Kullanılmayan</option>
+        </th:block></th:block>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/admin/diagnoses', 'name', 'Tanı kodu')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/admin/diagnoses', 'diagnosisName', 'Tanı adı')}"></th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${item.diagnosisCode}"></th>
+                    <td data-label="Tanı adı" th:text="${item.diagnosisName}"></td>
+                    <td class="text-end"><div th:replace="~{fragments/table :: actions('/admin/diagnoses', ${item.diagnosisId}, ${item.diagnosisCode}, true, true)}"></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/admin/diagnoses')}"></div>
+    </section>
+    <div th:insert="~{fragments/table :: deleteModal('Muayenede kullanılan tanı silinmez.')}"></div>
+</main>
+</body>
+</html>

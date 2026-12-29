@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${id == null} ? 'Yeni çalışma aralığı' : 'Çalışma aralığı düzenle', 'schedules', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/admin/schedules}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${id == null} ? 'Yeni çalışma aralığı' : 'Çalışma aralığı düzenle'">Çalışma aralığı</h1></div>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="${id == null} ? @{/admin/schedules} : @{'/admin/schedules/' + ${id}}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <div th:replace="~{fragments/clinic :: selectField('doctorId', 'Doktor', ${doctors})}"></div>
+            <div th:replace="~{fragments/form :: input('workDate', 'Gün', 'date', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('startTime', 'Başlangıç saati', 'time', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('endTime', 'Bitiş saati', 'time', true, 'off')}"></div>
+            <div class="form-check form-field-wide ms-1">
+                <input type="checkbox" class="form-check-input" th:field="*{available}">
+                <label class="form-check-label" for="available1">Bu aralıkta randevu verilebilir</label>
+            </div>
+        </div>
+        <div th:replace="~{fragments/form :: buttons('/admin/schedules')}"></div>
+    </form>
+</main>
+</body>
+</html>

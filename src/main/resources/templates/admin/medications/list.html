@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('İlaçlar', 'medications', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>İlaçlar</h1><p>Reçetelerde seçilebilen ilaçları yönetin.</p></div>
+        <a class="btn btn-primary" th:href="@{/admin/medications/new}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Yeni ilaç</a>
+    </div>
+    <section class="panel">
+        <form th:replace="~{fragments/table :: search('/admin/medications', 'İlaç adı veya etken madde', 'Form', ~{::#filterOptions})}"></form>
+        <th:block th:if="false"><th:block id="filterOptions">
+            <option value="">Tümü</option>
+            <option th:each="option : ${filterOptions}" th:value="${option}" th:text="${option}" th:selected="${option == query.filter}"></option>
+        </th:block></th:block>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/admin/medications', 'name', 'İlaç adı')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/admin/medications', 'activeIngredient', 'Etken madde')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/admin/medications', 'dosageForm', 'Form')}"></th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${item.medicationName}"></th>
+                    <td data-label="Etken madde" th:text="${item.activeIngredient}"></td>
+                    <td data-label="Form" th:text="${item.dosageForm}"></td>
+                    <td class="text-end"><div th:replace="~{fragments/table :: actions('/admin/medications', ${item.medicationId}, ${item.medicationName}, true, true)}"></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/admin/medications')}"></div>
+    </section>
+    <div th:insert="~{fragments/table :: deleteModal('Reçetede kullanılan ilaç silinmez.')}"></div>
+</main>
+</body>
+</html>

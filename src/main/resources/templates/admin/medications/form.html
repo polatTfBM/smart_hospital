@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${id == null} ? 'Yeni ilaç' : 'İlaç düzenle', 'medications', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/admin/medications}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${id == null} ? 'Yeni ilaç' : 'İlaç düzenle'">İlaç</h1></div>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="${id == null} ? @{/admin/medications} : @{'/admin/medications/' + ${id}}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <div th:replace="~{fragments/form :: input('medicationName', 'İlaç adı', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('activeIngredient', 'Etken madde', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('dosageForm', 'Form (tablet, şurup vb.)', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/clinic :: longText('description', 'Açıklama', 3)}"></div>
+        </div>
+        <div th:replace="~{fragments/form :: buttons('/admin/medications')}"></div>
+    </form>
+</main>
+</body>
+</html>

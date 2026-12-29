@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Tetkik sonuçlarım', 'results', ~{::main})}">
+<body>
+<main>
+    <div class="page-head"><div><h1>Tetkik sonuçlarım</h1><p>Muayenelerinizde girilen bütün tetkik sonuçları.</p></div></div>
+    <section class="panel">
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/patient/results', 'date', 'Tarih')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/patient/results', 'name', 'Tetkik')}"></th>
+                    <th scope="col">Tür</th><th scope="col">Sonuç</th><th scope="col">Not</th><th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${#temporals.format(item.resultDate, 'dd.MM.yyyy HH:mm')}"></th>
+                    <td data-label="Tetkik" th:text="${item.examinationName}"></td>
+                    <td data-label="Tür" th:text="${item.examinationType}"></td>
+                    <td data-label="Sonuç" th:text="${item.resultValue}"></td>
+                    <td data-label="Not" th:text="${item.notes} ?: 'Yok'"></td>
+                    <td class="text-end"><div class="row-actions"><a class="btn btn-sm btn-link" th:href="@{'/patient/records/' + ${item.recordId}}">Muayeneyi aç</a></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/patient/results')}"></div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="navbar" class="app-navbar">
+    <button type="button" class="btn btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Menüyü aç">
+        <svg th:replace="~{fragments/icon :: icon('menu')}"></svg></button>
+    <button type="button" class="btn btn-icon d-none d-lg-inline-flex" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Menüyü daralt veya genişlet">
+        <svg th:replace="~{fragments/icon :: icon('menu')}"></svg></button>
+    <span class="flex-grow-1"></span>
+    <button type="button" class="btn btn-icon" id="themeToggle" aria-label="Karanlık veya aydınlık temaya geç">
+        <span class="theme-dark-only"><svg th:replace="~{fragments/icon :: icon('sun')}"></svg></span>
+        <span class="theme-light-only"><svg th:replace="~{fragments/icon :: icon('moon')}"></svg></span></button>
+    <div class="dropdown" sec:authorize="isAuthenticated()">
+        <button type="button" class="btn btn-profile" data-bs-toggle="dropdown" aria-expanded="false">
+            <svg th:replace="~{fragments/icon :: icon('circle-user')}"></svg>
+            <span sec:authentication="name">Kullanıcı</span></button>
+        <div class="dropdown-menu dropdown-menu-end">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="dropdown-item"><svg th:replace="~{fragments/icon :: icon('log-out')}"></svg>Çıkış yap</button>
+            </form>
+        </div>
+    </div>
+</header>
+</body>
+</html>

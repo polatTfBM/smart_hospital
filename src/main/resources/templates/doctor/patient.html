@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${patient.fullName}, 'patients', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/doctor/patients}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${patient.fullName}">Hasta</h1></div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>T.C. kimlik no</dt><dd th:text="${patient.nationalId}"></dd></div>
+            <div><dt>Doğum tarihi</dt><dd th:text="${#temporals.format(patient.birthDate, 'dd.MM.yyyy')}"></dd></div>
+            <div><dt>Cinsiyet</dt><dd th:text="${patient.gender}"></dd></div>
+            <div><dt>Telefon</dt><dd th:text="${patient.phone}"></dd></div>
+        </dl>
+    </section>
+    <h2 class="section-title">Muayene geçmişi</h2>
+    <section class="panel">
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th scope="col">Tarih</th><th scope="col">Şikayet</th><th scope="col">Takip</th><th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${#temporals.format(item.examinationDate, 'dd.MM.yyyy HH:mm')}"></th>
+                    <td data-label="Şikayet" th:text="${item.symptoms == null ? 'Belirtilmedi' : #strings.abbreviate(item.symptoms, 80)}"></td>
+                    <td data-label="Takip"><span th:if="${item.followUpRequired}" class="badge rounded-pill badge-planned">Takip gerekiyor</span><span th:unless="${item.followUpRequired}">Yok</span></td>
+                    <td class="text-end"><div class="row-actions"><a class="btn btn-sm btn-link" th:href="@{'/doctor/records/' + ${item.id}}">Muayeneyi aç</a></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager(${'/doctor/patients/' + patient.id})}"></div>
+    </section>
+    <h2 class="section-title">Son tetkik sonuçları</h2>
+    <section class="panel">
+        <div th:if="${results.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th scope="col">Tarih</th><th scope="col">Tetkik</th><th scope="col">Tür</th><th scope="col">Sonuç</th><th scope="col">Not</th><th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${results.content}">
+                    <th scope="row" th:text="${#temporals.format(item.resultDate, 'dd.MM.yyyy HH:mm')}"></th>
+                    <td data-label="Tetkik" th:text="${item.examinationName}"></td>
+                    <td data-label="Tür" th:text="${item.examinationType}"></td>
+                    <td data-label="Sonuç" th:text="${item.resultValue}"></td>
+                    <td data-label="Not" th:text="${item.notes} ?: 'Yok'"></td>
+                    <td class="text-end"><div class="row-actions"><a class="btn btn-sm btn-link" th:href="@{'/doctor/records/' + ${item.recordId}}">Muayeneyi aç</a></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p th:unless="${results.hasContent()}" class="p-3 mb-0 text-body-secondary">Tetkik sonucu yok.</p>
+    </section>
+</main>
+</body>
+</html>

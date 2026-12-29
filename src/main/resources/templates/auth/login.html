@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giriş | Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="card">
+    <p class="brand">Smart Hospital</p>
+    <h1>Hesabınıza giriş yapın</h1>
+
+    <p class="notice notice-error" role="alert" th:if="${param.error}">Kullanıcı adı veya parola hatalı.</p>
+    <p class="notice notice-success" role="status" th:if="${param.logout}">Güvenli bir şekilde çıkış yaptınız.</p>
+    <p class="notice notice-success" role="status" th:if="${param.registered}">Kaydınız oluşturuldu. Giriş yapabilirsiniz.</p>
+    <p class="notice notice-success" role="status" th:if="${param.activated}">Hesabınız etkinleştirildi. Giriş yapabilirsiniz.</p>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Kullanıcı adı</label>
+        <input id="username" name="username" type="text" maxlength="50" autocomplete="username" required autofocus>
+
+        <label for="password">Parola</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button type="submit">Giriş yap</button>
+    </form>
+
+    <p class="card-link">Hasta mısınız? <a th:href="@{/register}">Kayıt olun</a></p>
+    <p class="card-link">Hastanede kaydınız var mı? <a th:href="@{/activate}">Hesabınızı etkinleştirin</a></p>
+</main>
+</body>
+</html>

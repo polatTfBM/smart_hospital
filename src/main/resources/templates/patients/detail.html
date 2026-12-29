@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page(${patient.fullName}, 'patients', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/patients}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head">
+        <h1 th:text="${patient.fullName}">Kayıt</h1>
+        <a th:if="${#authorization.expression('hasAnyRole(''ADMIN'', ''RECEPTIONIST'')')}" class="btn btn-primary" th:href="@{'/patients/' + ${patient.id} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a>
+    </div>
+    <!--/* Kod yalnızca bir kez göründüğü için telefonda da ilk ekranda kalsın diye en üsttedir */-->
+    <div th:if="${activationCode != null}" class="alert alert-success" role="status">
+        <h2 class="step-title mb-2" th:text="${patientAdded} ? 'Hasta eklendi. Bu etkinleştirme kodunu hastaya verin.' : 'Yeni etkinleştirme kodu oluşturuldu. Kodu hastaya verin.'">Kodu hastaya verin.</h2>
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+            <span class="activation-code" id="activationCode" th:text="${activationCode}">XXXXX-XXXXX</span>
+            <button type="button" class="btn btn-sm btn-outline-success" data-copy-target="activationCode" hidden>Kodu kopyala</button>
+        </div>
+        <p class="mb-1">Hasta <strong class="text-break" th:text="${activationUrl}">/activate</strong> adresini açar. Kimlik numarasını (<span th:text="${patient.nationalId}">kimlik no</span>) ve bu kodu yazar, kullanıcı adını ve parolasını kendisi belirler.</p>
+        <p class="mb-0">Kod 72 saat geçerlidir ve bu sayfadan ayrılınca bir daha gösterilmez.</p>
+    </div>
+    <div th:if="${patientAdded != null and activationCode == null}" class="alert alert-warning" role="alert">
+        Hasta eklendi, ancak etkinleştirme kodu oluşturulamadı. Hastayı yeniden eklemeyin; aşağıdaki "Hasta hesabı" bölümünden kodu yeniden oluşturun.
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>T.C. kimlik no</dt><dd th:text="${patient.nationalId}"></dd></div>
+            <div><dt>Doğum tarihi</dt><dd th:text="${#temporals.format(patient.birthDate, 'dd.MM.yyyy')}"></dd></div>
+            <div><dt>Cinsiyet</dt><dd th:text="${patient.gender}"></dd></div>
+            <div><dt>Telefon</dt><dd th:text="${patient.phone}"></dd></div>
+            <div><dt>E-posta</dt><dd th:text="${patient.email} ?: 'Belirtilmedi'"></dd></div>
+            <div><dt>Adres</dt><dd th:text="${patient.address} ?: 'Belirtilmedi'"></dd></div>
+            <div><dt>Kayıt tarihi</dt><dd th:text="${#temporals.format(patient.createdAt, 'dd.MM.yyyy HH:mm')}"></dd></div>
+        </dl>
+    </section>
+    <section class="panel panel-form mt-3" aria-labelledby="account-title" th:with="status=${account.status.name()}">
+        <h2 class="step-title" id="account-title">Hasta hesabı</h2>
+        <p class="mb-0" th:if="${status == 'LINKED'}">Hastanın giriş hesabı var.</p>
+        <th:block th:unless="${status == 'LINKED'}">
+            <p th:switch="${status}">
+                <th:block th:case="'CODE_ACTIVE'" th:text="|Etkin kod var. Son geçerlilik: ${#temporals.format(account.expiresAt, 'dd.MM.yyyy HH:mm')}|">Etkin kod var.</th:block>
+                <th:block th:case="'CODE_EXPIRED'" th:text="|Kodun süresi doldu (${#temporals.format(account.expiresAt, 'dd.MM.yyyy HH:mm')}). Yeni kod oluşturun.|">Kodun süresi doldu.</th:block>
+                <th:block th:case="'CODE_BLOCKED'">Kod 5 kez yanlış girildiği için kapandı. Yeni kod oluşturun.</th:block>
+                <th:block th:case="*">Hastanın giriş hesabı ve etkinleştirme kodu yok.</th:block>
+            </p>
+            <p class="form-text mb-0">Hasta, giriş sayfasında "Hesabınızı etkinleştirin" bağlantısını açar; kimlik numarasını ve kodu yazar, kullanıcı adını ve parolasını kendisi belirler. Kod 72 saat geçerlidir ve bir kez kullanılır.</p>
+            <form class="form-buttons" method="post" th:action="@{'/patients/' + ${patient.id} + '/activation-code'}">
+                <span class="form-text me-auto" th:if="${status == 'CODE_ACTIVE'}">Yeni kod oluşturulursa eski kod geçersiz olur.</span>
+                <button type="submit" class="btn" th:classappend="${status == 'CODE_ACTIVE'} ? 'btn-outline-secondary' : 'btn-primary'" th:text="${status == 'CODE_ACTIVE'} ? 'Yeni kod oluştur' : 'Etkinleştirme kodu oluştur'">Etkinleştirme kodu oluştur</button>
+            </form>
+        </th:block>
+    </section>
+</main>
+</body>
+</html>

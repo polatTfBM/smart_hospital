@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Randevularım', 'appointments', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>Randevularım</h1><p>Size verilen randevuları görün ve muayeneyi başlatın.</p></div>
+        <a class="btn btn-outline-primary" th:href="@{${basePath} + '/calendar'}"><svg th:replace="~{fragments/icon :: icon('calendar-days')}"></svg>Takvim</a>
+    </div>
+    <section class="panel">
+        <form class="list-toolbar" method="get" th:action="@{${basePath}}" role="search">
+            <div th:replace="~{fragments/clinic :: appointmentSearch('Hasta adı veya T.C. kimlik no')}"></div>
+            <div th:replace="~{fragments/clinic :: choice('priorityId', 'Öncelik', ${priorities}, ${query.priorityId}, 'Tümü')}"></div>
+            <div th:replace="~{fragments/clinic :: choice('statusId', 'Durum', ${statuses}, ${query.statusId}, 'Tümü')}"></div>
+            <div th:replace="~{fragments/clinic :: dateFilter}"></div>
+            <th:block th:replace="~{fragments/clinic :: searchButtons}"></th:block>
+        </form>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/clinic :: dateHeader}"></th>
+                    <th scope="col">Hasta</th>
+                    <th scope="col">Öncelik</th><th scope="col">Durum</th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" class="text-nowrap" th:text="${#temporals.format(item.date, 'dd.MM.yyyy')} + ' ' + ${item.time}"></th>
+                    <td data-label="Hasta" th:text="${item.patientName}"></td>
+                    <td data-label="Öncelik" th:text="${item.priorityName}"></td>
+                    <td data-label="Durum"><span th:replace="~{fragments/clinic :: status(${item})}"></span></td>
+                    <td class="text-end"><div class="row-actions">
+                        <a class="btn btn-sm btn-link" th:href="@{${basePath} + '/' + ${item.id}}">Detay</a>
+                        <a th:if="${item.open}" class="btn btn-sm btn-link" th:href="@{${basePath} + '/' + ${item.id} + '/record'}">Muayene et</a>
+                        <a th:if="${item.completed}" class="btn btn-sm btn-link" th:href="@{${basePath} + '/' + ${item.id} + '/record'}">Muayeneyi aç</a>
+                    </div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/clinic :: appointmentPager}"></div>
+    </section>
+</main>
+</body>
+</html>

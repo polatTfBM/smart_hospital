@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page('Kullanıcılar', 'users', ~{::main})}">
+<body>
+<main th:with="path=${query.path()}">
+    <div class="page-head">
+        <div><h1>Kullanıcılar</h1><p>Giriş hesaplarını, rollerini ve durumlarını yönetin.</p></div>
+        <a class="btn btn-primary" th:href="@{/admin/users/new}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Yeni kullanıcı</a>
+    </div>
+    <section class="panel">
+        <form class="list-toolbar" method="get" th:action="@{/admin/users}" role="search">
+            <input type="hidden" name="sort" th:value="${query.sort}">
+            <input type="hidden" name="dir" th:value="${query.dir}">
+            <div class="toolbar-search">
+                <label class="form-label" for="q">Arama</label>
+                <input class="form-control" type="search" id="q" name="q" th:value="${query.q}" placeholder="Kullanıcı adı veya e-posta">
+            </div>
+            <div class="toolbar-filter">
+                <label class="form-label" for="filter">Rol</label>
+                <select class="form-select" id="filter" name="filter" data-auto-submit>
+                    <option value="">Tümü</option>
+                    <option th:each="role : ${roles}" th:value="${role.name()}" th:text="${role.displayName}" th:selected="${role.name() == query.filter}"></option>
+                </select>
+            </div>
+            <div class="toolbar-filter">
+                <label class="form-label" for="status">Durum</label>
+                <select class="form-select" id="status" name="status" data-auto-submit>
+                    <option value="">Tümü</option>
+                    <option value="active" th:selected="${query.status == 'active'}">Aktif</option>
+                    <option value="inactive" th:selected="${query.status == 'inactive'}">Pasif</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-outline-primary"><svg th:replace="~{fragments/icon :: icon('search')}"></svg>Ara</button>
+            <a th:if="${query.filtered()}" class="btn btn-link" th:href="@{/admin/users}">Temizle</a>
+        </form>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable(${path}, 'name', 'Kullanıcı adı')}"></th>
+                    <th th:replace="~{fragments/table :: sortable(${path}, 'email', 'E-posta')}"></th>
+                    <th scope="col">Rol</th>
+                    <th th:replace="~{fragments/table :: sortable(${path}, 'status', 'Durum')}"></th>
+                    <th th:replace="~{fragments/table :: sortable(${path}, 'createdAt', 'Kayıt tarihi')}"></th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${item.username}"></th>
+                    <td data-label="E-posta" th:text="${item.email}"></td>
+                    <td data-label="Rol" th:text="${item.roleNames()}"></td>
+                    <td data-label="Durum" th:text="${item.active} ? 'Aktif' : 'Pasif'"></td>
+                    <td data-label="Kayıt tarihi" th:text="${#temporals.format(item.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+                    <td class="text-end"><div th:replace="~{fragments/table :: actions('/admin/users', ${item.id}, ${item.username}, true, ${item.id != currentUserId})}"></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager(${path})}"></div>
+    </section>
+    <div th:insert="~{fragments/table :: deleteModal('Hesap bir hastaya bağlıysa hasta kaydı silinmez, yalnızca giriş bağlantısı kalkar. Doktor kaydı olan hesap silinemez; pasifleştirilebilir.')}"></div>
+</main>
+</body>
+</html>

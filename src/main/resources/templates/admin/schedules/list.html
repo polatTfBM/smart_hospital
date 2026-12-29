@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Çalışma saatleri', 'schedules', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>Çalışma saatleri</h1><p>Doktorların randevu verilebilen gün ve saatlerini yönetin.</p></div>
+        <a class="btn btn-primary" th:href="@{/admin/schedules/new}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Yeni çalışma aralığı</a>
+    </div>
+    <section class="panel">
+        <form th:replace="~{fragments/table :: search('/admin/schedules', 'Doktor adı', 'Doktor', ~{::#filterOptions})}"></form>
+        <th:block th:if="false"><th:block id="filterOptions">
+            <option value="">Tümü</option>
+            <option th:each="doctor : ${doctors}" th:value="${doctor.value}" th:text="${doctor.label}" th:selected="${doctor.value == query.filter}"></option>
+        </th:block></th:block>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/admin/schedules', 'name', 'Doktor')}"></th>
+                    <th scope="col">Bölüm</th>
+                    <th th:replace="~{fragments/table :: sortable('/admin/schedules', 'date', 'Gün')}"></th>
+                    <th scope="col">Saat aralığı</th>
+                    <th th:replace="~{fragments/table :: sortable('/admin/schedules', 'available', 'Durum')}"></th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${item.doctorName}"></th>
+                    <td data-label="Bölüm" th:text="${item.departmentName}"></td>
+                    <td data-label="Gün" th:text="${item.dateLabel}"></td>
+                    <td data-label="Saat aralığı" th:text="${item.startTime} + ' - ' + ${item.endTime}"></td>
+                    <td data-label="Durum" th:text="${item.available} ? 'Müsait' : 'Kapalı'"></td>
+                    <td class="text-end"><div th:replace="~{fragments/table :: actions('/admin/schedules', ${item.id}, ${item.doctorName + ', ' + item.dateLabel}, true, true)}"></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/admin/schedules')}"></div>
+    </section>
+    <div th:insert="~{fragments/table :: deleteModal('Açık randevusu olan çalışma aralığı silinmez.')}"></div>
+</main>
+</body>
+</html>

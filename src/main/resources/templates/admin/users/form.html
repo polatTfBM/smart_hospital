@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page(${id == null} ? 'Yeni kullanıcı' : 'Kullanıcı düzenle', 'users', ~{::main})}">
+<body>
+<main th:with="locked=${id != null and user.roleLocked()}">
+    <a class="back-link" th:href="@{/admin/users}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head">
+        <div><h1 th:text="${id == null} ? 'Yeni kullanıcı' : 'Kullanıcı düzenle'">Kullanıcı</h1>
+            <p th:if="${id == null}">Doktor hesabı, doktor kaydıyla birlikte açılır: <a th:href="@{/doctors/new}">Yeni doktor ekle</a></p>
+            <p th:if="${id != null}" th:text="${user.account.username}">kullanıcı</p></div>
+    </div>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="${id == null} ? @{/admin/users} : @{'/admin/users/' + ${id}}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <th:block th:if="${id == null}">
+                <div th:replace="~{fragments/form :: input('username', 'Kullanıcı adı', 'text', true, 'off')}"></div>
+            </th:block>
+            <div th:replace="~{fragments/form :: input('email', 'E-posta', 'email', true, 'off')}"></div>
+            <th:block th:if="${id == null}">
+                <div th:replace="~{fragments/form :: input('password', 'Geçici parola (en az 8 karakter)', 'password', true, 'new-password')}"></div>
+                <div th:replace="~{fragments/form :: input('passwordRepeat', 'Geçici parola tekrarı', 'password', true, 'new-password')}"></div>
+            </th:block>
+            <div class="form-field" th:if="${locked}">
+                <span class="form-label d-block">Rol</span>
+                <input type="hidden" name="role" th:value="*{role}">
+                <p class="mb-0" th:text="${user.account.roleNames() + '. Hesap bir ' + (user.doctorId != null ? 'doktor' : 'hasta') + ' kaydına bağlı olduğu için rol değiştirilemez.'}">Rol</p>
+                <div class="text-danger" role="alert" th:if="${#fields.hasErrors('role')}" th:errors="*{role}">Hata</div>
+            </div>
+            <div class="form-field" th:unless="${locked}">
+                <label class="form-label" for="role">Rol<span aria-hidden="true"> *</span></label>
+                <select class="form-select" th:field="*{role}" th:errorclass="is-invalid" required aria-describedby="role-error">
+                    <option value="">Seçiniz</option>
+                    <option th:if="${id != null and #lists.contains(user.account.roles, T(com.polat.smarthospital.enums.RoleName).DOCTOR)}" value="DOCTOR">Doktor</option>
+                    <option th:each="role : ${assignableRoles}" th:value="${role.name()}" th:text="${role.displayName}"></option>
+                </select>
+                <div class="invalid-feedback" id="role-error" th:if="${#fields.hasErrors('role')}" th:errors="*{role}">Hata</div>
+            </div>
+            <div th:unless="${locked}" data-role-field="PATIENT">
+                <div th:replace="~{fragments/form :: input('nationalId', 'Hastanın T.C. kimlik numarası (hasta rolü için)', 'text', false, 'off')}"></div>
+            </div>
+        </div>
+        <div th:replace="~{fragments/form :: buttons('/admin/users')}"></div>
+    </form>
+    <script th:src="@{/js/user-form.js}" defer></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page('Bölümler', 'departments', ~{::main})}">
+<body>
+<main th:with="canEdit=${#authorization.expression('hasRole(''ADMIN'')')},canDelete=${#authorization.expression('hasRole(''ADMIN'')')}">
+    <div class="page-head">
+        <div><h1>Bölümler</h1><p>Hastane bölümlerini ve bağlı doktor sayılarını görün.</p></div>
+        <a th:if="${canEdit}" class="btn btn-primary" th:href="@{/departments/new}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Yeni bölüm</a>
+    </div>
+    <section class="panel">
+        <form th:replace="~{fragments/table :: search('/departments', 'Bölüm adı veya açıklama', 'Doktor durumu', ~{::#filterOptions})}"></form>
+        <th:block th:if="false"><th:block id="filterOptions">
+            <option value="">Tümü</option>
+            <option value="with" th:selected="${query.filter == 'with'}">Doktoru olan</option>
+            <option value="without" th:selected="${query.filter == 'without'}">Doktoru olmayan</option>
+        </th:block></th:block>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/departments', 'name', 'Bölüm adı')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/departments', 'description', 'Açıklama')}"></th>
+                    <th th:replace="~{fragments/table :: sortable('/departments', 'doctorCount', 'Doktor sayısı')}"></th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${item.name}"></th>
+                    <td data-label="Açıklama" th:text="${item.description} ?: 'Belirtilmedi'"></td>
+                    <td data-label="Doktor sayısı" th:text="${item.doctorCount}"></td>
+                    <td class="text-end"><div th:replace="~{fragments/table :: actions('/departments', ${item.id}, ${item.name}, ${canEdit}, ${canDelete})}"></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/departments')}"></div>
+    </section>
+    <div th:if="${canDelete}" th:insert="~{fragments/table :: deleteModal('Doktoru olan bölüm silinmez.')}"></div>
+</main>
+</body>
+</html>

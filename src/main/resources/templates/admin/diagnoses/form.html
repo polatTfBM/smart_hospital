@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${id == null} ? 'Yeni tanı' : 'Tanı düzenle', 'diagnoses', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/admin/diagnoses}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${id == null} ? 'Yeni tanı' : 'Tanı düzenle'">Tanı</h1></div>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="${id == null} ? @{/admin/diagnoses} : @{'/admin/diagnoses/' + ${id}}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <div th:replace="~{fragments/form :: input('diagnosisCode', 'Tanı kodu', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('diagnosisName', 'Tanı adı', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/clinic :: longText('description', 'Açıklama', 3)}"></div>
+        </div>
+        <div th:replace="~{fragments/form :: buttons('/admin/diagnoses')}"></div>
+    </form>
+</main>
+</body>
+</html>

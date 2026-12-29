@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${basePath == '/patient/prescriptions'} ? 'Reçetelerim' : 'Reçeteler', 'prescriptions', ~{::main})}">
+<body>
+<main>
+    <div class="page-head" th:with="own=${basePath == '/patient/prescriptions'}">
+        <div><h1 th:text="${own} ? 'Reçetelerim' : 'Reçeteler'">Reçeteler</h1>
+            <p th:text="${own} ? 'Reçetelerinizi görün ve ilaç kullanımınızı işaretleyin.' : 'Yeni reçeteyi ilgili muayenenin detay sayfasından yazın.'">Açıklama</p></div>
+        <a th:unless="${own}" class="btn btn-primary" th:href="@{/doctor/records}"><svg th:replace="~{fragments/icon :: icon('clipboard-list')}"></svg>Muayeneler</a>
+    </div>
+    <section class="panel">
+        <form class="list-toolbar" method="get" th:action="@{${basePath}}" role="search">
+            <input type="hidden" name="sort" th:value="${query.sort}"><input type="hidden" name="dir" th:value="${query.dir}">
+            <div class="toolbar-search"><label class="form-label" for="q">Arama</label>
+                <input class="form-control" type="search" id="q" name="q" th:value="${query.q}" placeholder="Hasta veya doktor adı"></div>
+            <th:block th:replace="~{fragments/clinic :: searchButtons}"></th:block>
+        </form>
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable(${basePath}, 'date', 'Tarih')}"></th>
+                    <th th:replace="~{fragments/table :: sortable(${basePath}, 'name', 'Hasta')}"></th>
+                    <th th:replace="~{fragments/table :: sortable(${basePath}, 'doctor', 'Doktor')}"></th>
+                    <th scope="col">İlaç sayısı</th><th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${#temporals.format(item.date, 'dd.MM.yyyy HH:mm')}"></th>
+                    <td data-label="Hasta" th:text="${item.patientName}"></td>
+                    <td data-label="Doktor" th:text="${item.doctorName}"></td>
+                    <td data-label="İlaç sayısı" th:text="${item.itemCount}"></td>
+                    <td class="text-end"><div class="row-actions"><a class="btn btn-sm btn-link" th:href="@{${basePath} + '/' + ${item.id}}">Detay</a></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager(${basePath})}"></div>
+    </section>
+</main>
+</body>
+</html>

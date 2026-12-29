@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page(${department.name}, 'departments', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/departments}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head">
+        <h1 th:text="${department.name}">Kayıt</h1>
+        <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}" class="btn btn-primary" th:href="@{'/departments/' + ${department.id} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a>
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Açıklama</dt><dd th:text="${department.description} ?: 'Belirtilmedi'"></dd></div>
+            <div><dt>Doktor sayısı</dt><dd th:text="${department.doctorCount}"></dd></div>
+        </dl>
+    </section>
+</main>
+</body>
+</html>

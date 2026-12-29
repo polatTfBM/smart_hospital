@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page(${user.account.username}, 'users', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/admin/users}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head">
+        <h1 th:text="${user.account.username}">Kullanıcı</h1>
+        <div class="d-flex flex-wrap gap-2">
+            <form th:if="${!user.account.active}" method="post" th:action="@{'/admin/users/' + ${user.account.id} + '/activate'}">
+                <button type="submit" class="btn btn-outline-primary">Etkinleştir</button></form>
+            <form th:if="${user.account.active and user.account.id != currentUserId}" method="post" th:action="@{'/admin/users/' + ${user.account.id} + '/deactivate'}">
+                <button type="submit" class="btn btn-outline-secondary">Pasifleştir</button></form>
+            <a class="btn btn-primary" th:href="@{'/admin/users/' + ${user.account.id} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a>
+        </div>
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>E-posta</dt><dd th:text="${user.account.email}"></dd></div>
+            <div><dt>Rol</dt><dd th:text="${user.account.roleNames()}"></dd></div>
+            <div><dt>Durum</dt><dd th:text="${user.account.active} ? 'Aktif' : 'Pasif'"></dd></div>
+            <div><dt>Kayıt tarihi</dt><dd th:text="${#temporals.format(user.account.createdAt, 'dd.MM.yyyy HH:mm')}"></dd></div>
+            <div th:if="${user.doctorId != null}"><dt>Doktor kaydı</dt><dd><a th:href="@{'/doctors/' + ${user.doctorId}}" th:text="${user.doctorName}"></a></dd></div>
+            <div th:if="${user.patientId != null}"><dt>Hasta kaydı</dt><dd><a th:href="@{'/patients/' + ${user.patientId}}" th:text="${user.patientName}"></a></dd></div>
+        </dl>
+    </section>
+    <form class="panel panel-form mt-3" method="post" novalidate th:object="${passwordForm}" th:action="@{'/admin/users/' + ${user.account.id} + '/password'}">
+        <h2 class="h5">Yeni geçici parola</h2>
+        <p class="text-body-secondary" th:text="${user.account.id == currentUserId} ? 'Kaydedince oturumunuz kapanır ve yeni parolayla giriş yaparsınız.' : 'Kaydedince kullanıcının açık oturumları kapanır.'">Not</p>
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <div th:replace="~{fragments/form :: input('password', 'Geçici parola (en az 8 karakter)', 'password', true, 'new-password')}"></div>
+            <div th:replace="~{fragments/form :: input('passwordRepeat', 'Geçici parola tekrarı', 'password', true, 'new-password')}"></div>
+        </div>
+        <div class="form-buttons"><button type="submit" class="btn btn-primary">Parolayı kaydet</button></div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Muayenelerim', 'records', ~{::main})}">
+<body>
+<main>
+    <div class="page-head"><div><h1>Muayenelerim</h1><p>Geçmiş muayenelerinizi, tanılarınızı ve sonuçlarınızı görün.</p></div></div>
+    <section class="panel">
+        <div th:if="${page.hasContent()}" class="table-responsive">
+            <table class="table data-table">
+                <thead><tr>
+                    <th th:replace="~{fragments/table :: sortable('/patient/records', 'date', 'Tarih')}"></th>
+                    <th scope="col">Doktor</th><th scope="col">Bölüm</th><th scope="col">Takip</th><th scope="col" class="text-end">İşlemler</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="item : ${page.content}">
+                    <th scope="row" th:text="${#temporals.format(item.examinationDate, 'dd.MM.yyyy HH:mm')}"></th>
+                    <td data-label="Doktor" th:text="${item.doctorName}"></td>
+                    <td data-label="Bölüm" th:text="${item.departmentName}"></td>
+                    <td data-label="Takip"><span th:if="${item.followUpRequired}" class="badge rounded-pill badge-planned">Takip gerekiyor</span><span th:unless="${item.followUpRequired}">Yok</span></td>
+                    <td class="text-end"><div class="row-actions"><a class="btn btn-sm btn-link" th:href="@{'/patient/records/' + ${item.id}}">Detay</a></div></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:unless="${page.hasContent()}" th:insert="~{fragments/table :: empty}"></div>
+        <div th:replace="~{fragments/table :: pager('/patient/records')}"></div>
+    </section>
+</main>
+</body>
+</html>

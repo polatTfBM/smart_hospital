@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aradığınız sayfa bulunamadı | Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="card">
+    <p class="brand">Smart Hospital</p>
+    <p class="error-code">404</p>
+    <h1>Aradığınız sayfa bulunamadı</h1>
+    <p>Adres yanlış yazılmış ya da kayıt kaldırılmış olabilir.</p>
+    <a class="button" th:href="@{/}">Panele dön</a>
+</main>
+</body>
+</html>

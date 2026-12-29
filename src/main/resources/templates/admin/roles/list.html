@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page('Roller', 'roles', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>Roller</h1><p>Rollerin yetkileri uygulamada sabittir; buradan değiştirilmez.</p></div>
+    </div>
+    <section class="panel">
+        <div class="table-responsive">
+            <table class="table data-table">
+                <thead><tr><th scope="col">Rol</th><th scope="col">Yetkiler</th><th scope="col">Kullanıcı sayısı</th></tr></thead>
+                <tbody>
+                <tr th:each="item : ${roles}">
+                    <th scope="row" th:text="${item.role.displayName}"></th>
+                    <td data-label="Yetkiler" th:text="${item.permissions}"></td>
+                    <td data-label="Kullanıcı sayısı"><a th:href="@{/admin/users(filter=${item.role.name()})}" th:text="${item.userCount}"></a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

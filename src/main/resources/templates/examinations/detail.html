@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Muayene detayı', 'records', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="${canEdit} ? @{/doctor/records} : @{/patient/records}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1>Muayene detayı</h1>
+        <div class="head-actions" th:if="${canEdit}">
+            <a class="btn btn-outline-primary" th:href="@{'/doctor/patients/' + ${item.summary.patientId}}"><svg th:replace="~{fragments/icon :: icon('users')}"></svg>Hasta geçmişi</a>
+            <a class="btn btn-primary" th:href="@{'/doctor/records/' + ${item.summary.id} + '/edit'}"><svg th:replace="~{fragments/icon :: icon('pencil')}"></svg>Düzenle</a>
+        </div>
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div><dt>Hasta</dt><dd th:text="${item.summary.patientName}"></dd></div>
+            <div><dt>Doktor</dt><dd th:text="${item.summary.doctorName} + ', ' + ${item.summary.departmentName}"></dd></div>
+            <div><dt>Muayene tarihi</dt><dd th:text="${#temporals.format(item.summary.examinationDate, 'dd.MM.yyyy HH:mm')}"></dd></div>
+            <div><dt>Takip</dt><dd th:text="${item.summary.followUpRequired} ? 'Gerekiyor' : 'Gerekmiyor'"></dd></div>
+            <div class="form-field-wide"><dt>Şikayet</dt><dd class="long-text" th:text="${item.summary.symptoms} ?: 'Belirtilmedi'"></dd></div>
+            <div class="form-field-wide"><dt>Muayene notları</dt><dd class="long-text" th:text="${item.examinationNotes} ?: 'Belirtilmedi'"></dd></div>
+        </dl>
+    </section>
+    <section class="panel panel-form mt-3">
+        <h2 class="step-title">Tanılar</h2>
+        <p th:if="${item.diagnoses.empty}" class="text-body-secondary">Tanı eklenmedi.</p>
+        <ul class="line-list" th:unless="${item.diagnoses.empty}">
+            <li th:each="line : ${item.diagnoses}"><div><strong th:text="${line.code} + ' ' + ${line.name}">Tanı</strong>
+                <span th:if="${line.notes}" th:text="${line.notes}">Not</span></div>
+                <button th:if="${canEdit}" type="button" class="btn btn-sm btn-link text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                            th:attr="data-delete-url=@{'/doctor/records/' + ${item.summary.id} + '/diagnoses/' + ${line.diagnosisId} + '/delete'},data-name=${line.name},aria-label=${line.name + ' kaydını sil'}">Sil</button></li>
+        </ul>
+        <th:block th:if="${canEdit}">
+            <form class="list-toolbar px-0" method="get" th:action="@{'/doctor/records/' + ${item.summary.id}}">
+                <div class="toolbar-search"><label class="form-label" for="diagnosisQuery">Tanı ara</label>
+                    <input class="form-control" type="search" id="diagnosisQuery" name="diagnosisQuery" th:value="${diagnosisQuery}" placeholder="Tanı kodu veya adı"></div>
+                <button type="submit" class="btn btn-outline-primary"><svg th:replace="~{fragments/icon :: icon('search')}"></svg>Ara</button>
+            </form>
+            <p class="form-text" th:if="${diagnoses.empty}" th:text="${#strings.isEmpty(diagnosisQuery)} ? 'Tanı kataloğu boş. Yönetici tanı ekleyince burada seçebilirsiniz.' : 'Eşleşen tanı bulunamadı.'">Boş</p>
+            <form th:unless="${diagnoses.empty}" class="list-toolbar px-0" method="post" th:action="@{'/doctor/records/' + ${item.summary.id} + '/diagnoses'}">
+                <div class="toolbar-search"><label class="form-label" for="diagnosisId">Tanı</label>
+                    <select class="form-select" id="diagnosisId" name="diagnosisId" required>
+                        <option value="">Seçiniz</option>
+                        <option th:each="diagnosis : ${diagnoses}" th:value="${diagnosis.diagnosisId}" th:text="${diagnosis.diagnosisCode} + ' ' + ${diagnosis.diagnosisName}"></option>
+                    </select></div>
+                <div class="toolbar-search"><label class="form-label" for="diagnosisNotes">Not (isteğe bağlı)</label>
+                    <input class="form-control" type="text" id="diagnosisNotes" name="notes" maxlength="500"></div>
+                <button type="submit" class="btn btn-primary">Tanı ekle</button>
+            </form>
+        </th:block>
+    </section>
+    <section class="panel panel-form mt-3">
+        <h2 class="step-title">Tetkik sonuçları</h2>
+        <p th:if="${item.results.empty}" class="text-body-secondary">Tetkik sonucu girilmedi.</p>
+        <ul class="line-list" th:unless="${item.results.empty}">
+            <li th:each="line : ${item.results}"><div><strong th:text="${line.examinationName} + ' (' + ${line.examinationType} + ')'">Tetkik</strong>
+                <span class="long-text" th:text="${line.resultValue}">Sonuç</span>
+                <small th:text="${#temporals.format(line.resultDate, 'dd.MM.yyyy HH:mm')} + (${line.notes} ? ', ' + ${line.notes} : '')">Tarih</small></div>
+                <button th:if="${canEdit}" type="button" class="btn btn-sm btn-link text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                            th:attr="data-delete-url=@{'/doctor/records/' + ${item.summary.id} + '/results/' + ${line.id} + '/delete'},data-name=${line.examinationName},aria-label=${line.examinationName + ' kaydını sil'}">Sil</button></li>
+        </ul>
+        <p class="form-text" th:if="${canEdit and examinations.empty}">Tetkik kataloğu boş. Yönetici tetkik ekleyince sonuç girebilirsiniz.</p>
+        <form th:if="${canEdit and !examinations.empty}" class="list-toolbar px-0" method="post" th:action="@{'/doctor/records/' + ${item.summary.id} + '/results'}">
+            <div class="toolbar-filter"><label class="form-label" for="examinationId">Tetkik</label>
+                <select class="form-select" id="examinationId" name="examinationId" required>
+                    <option value="">Seçiniz</option>
+                    <option th:each="examination : ${examinations}" th:value="${examination.examinationId}" th:text="${examination.examinationName} + ' (' + ${examination.examinationType} + ')'"></option>
+                </select></div>
+            <div class="toolbar-search"><label class="form-label" for="resultValue">Sonuç</label>
+                <input class="form-control" type="text" id="resultValue" name="resultValue" maxlength="1000" required></div>
+            <div class="toolbar-search"><label class="form-label" for="resultNotes">Not (isteğe bağlı)</label>
+                <input class="form-control" type="text" id="resultNotes" name="notes" maxlength="500"></div>
+            <button type="submit" class="btn btn-primary">Sonuç ekle</button>
+        </form>
+    </section>
+    <section class="panel panel-form mt-3">
+        <h2 class="step-title">Reçeteler</h2>
+        <p th:if="${item.prescriptions.empty}" class="text-body-secondary">Reçete yazılmadı.</p>
+        <ul class="line-list" th:unless="${item.prescriptions.empty}">
+            <li th:each="line : ${item.prescriptions}"><a th:href="@{(${canEdit} ? '/doctor' : '/patient') + '/prescriptions/' + ${line.id}}" th:text="'Reçete ' + ${line.id} + ', ' + ${#temporals.format(line.date, 'dd.MM.yyyy HH:mm')}">Reçete</a></li>
+        </ul>
+        <a th:if="${canEdit}" class="btn btn-primary mt-2" th:href="@{'/doctor/records/' + ${item.summary.id} + '/prescriptions/new'}"><svg th:replace="~{fragments/icon :: icon('plus')}"></svg>Reçete yaz</a>
+    </section>
+    <div th:if="${canEdit}" th:insert="~{fragments/table :: deleteModal('Kayıt yalnızca bu muayeneden silinir, katalog değişmez.')}"></div>
+</main>
+</body>
+</html>

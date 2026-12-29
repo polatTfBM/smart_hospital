@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="toasts" class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div th:if="${successMessage}" class="toast show text-bg-success" role="status" data-autohide>
+        <div class="d-flex align-items-center"><svg th:replace="~{fragments/icon :: icon('circle-check')}"></svg>
+            <div class="toast-body" th:text="${successMessage}">Kaydedildi.</div>
+            <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast" aria-label="Bildirimi kapat"></button></div>
+    </div>
+    <div th:if="${errorMessage}" class="toast show text-bg-danger" role="alert">
+        <div class="d-flex align-items-center"><svg th:replace="~{fragments/icon :: icon('circle-alert')}"></svg>
+            <div class="toast-body" th:text="${errorMessage}">İşlem yapılamadı.</div>
+            <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast" aria-label="Bildirimi kapat"></button></div>
+    </div>
+</div>
+</body>
+</html>

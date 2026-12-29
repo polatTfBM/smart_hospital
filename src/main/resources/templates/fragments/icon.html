@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<svg th:fragment="icon(name)" class="icon" aria-hidden="true"><use th:attr="href=@{/images/icons.svg} + '#' + ${name}"></use></svg>
+</body>
+</html>

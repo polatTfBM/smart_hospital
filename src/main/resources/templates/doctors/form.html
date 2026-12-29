@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page(${id == null} ? 'Yeni doktor' : 'Doktor düzenle', 'doctors', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/doctors}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${id == null} ? 'Yeni doktor' : 'Doktor düzenle'">Doktor</h1></div>
+    <form class="panel panel-form" method="post" novalidate th:object="${form}" th:action="${id == null} ? @{/doctors} : @{'/doctors/' + ${id}}">
+        <div th:replace="~{fragments/form :: globalErrors}"></div>
+        <div class="form-grid">
+            <div th:replace="~{fragments/form :: input('firstName', 'Ad', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('lastName', 'Soyad', 'text', true, 'off')}"></div>
+            <div class="form-field">
+                <label class="form-label" for="departmentId">Bölüm<span aria-hidden="true"> *</span></label>
+                <select class="form-select" th:field="*{departmentId}" th:errorclass="is-invalid" required aria-describedby="departmentId-error">
+                    <option value="">Seçiniz</option>
+                    <option th:each="department : ${departments}" th:value="${department.departmentId}" th:text="${department.departmentName}"></option>
+                </select>
+                <div class="invalid-feedback" id="departmentId-error" th:if="${#fields.hasErrors('departmentId')}" th:errors="*{departmentId}">Hata</div>
+            </div>
+            <div th:replace="~{fragments/form :: input('specialization', 'Uzmanlık', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('phone', 'Telefon', 'tel', false, 'off')}"></div>
+            <th:block th:if="${id == null}">
+                <div class="form-section"><h2>Giriş hesabı</h2><p>Doktor sisteme bu bilgilerle giriş yapar.</p></div>
+                <div th:replace="~{fragments/form :: input('username', 'Kullanıcı adı', 'text', true, 'off')}"></div>
+                <div th:replace="~{fragments/form :: input('email', 'E-posta', 'email', true, 'off')}"></div>
+                <div th:replace="~{fragments/form :: input('temporaryPassword', 'Geçici parola (en az 8 karakter)', 'password', true, 'new-password')}"></div>
+            </th:block>
+        </div>
+        <div th:replace="~{fragments/form :: buttons('/doctors')}"></div>
+    </form>
+</main>
+</body>
+</html>

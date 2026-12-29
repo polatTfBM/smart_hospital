@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hesap etkinleştirme | Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="card card-wide">
+    <p class="brand">Smart Hospital</p>
+    <h1>Hesabınızı etkinleştirin</h1>
+    <p>Bu sayfa, hastanemizde kaydı olan hastalar içindir. Danışmadan aldığınız etkinleştirme koduyla hesabınızı açın.</p>
+
+    <form th:action="@{/activate}" method="post" novalidate th:object="${form}">
+        <p class="notice notice-error" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}">Hata</p>
+        <div class="form-grid">
+            <div th:replace="~{fragments/form :: input('nationalId', 'T.C. kimlik no', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('code', 'Etkinleştirme kodu', 'text', true, 'off')}"></div>
+            <div th:replace="~{fragments/form :: input('username', 'Kullanıcı adı', 'text', true, 'username')}"></div>
+            <div th:replace="~{fragments/form :: input('email', 'E-posta', 'email', true, 'email')}"></div>
+            <div th:replace="~{fragments/form :: input('password', 'Parola (en az 8 karakter)', 'password', true, 'new-password')}"></div>
+            <div th:replace="~{fragments/form :: input('passwordRepeat', 'Parola tekrarı', 'password', true, 'new-password')}"></div>
+        </div>
+        <button type="submit">Hesabımı etkinleştir</button>
+    </form>
+
+    <p class="card-link">Hesabınız var mı? <a th:href="@{/login}">Giriş yapın</a></p>
+    <p class="card-link">Hastanemizde kaydınız yok mu? <a th:href="@{/register}">Kayıt olun</a></p>
+</main>
+</body>
+</html>

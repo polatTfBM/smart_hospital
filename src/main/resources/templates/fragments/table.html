@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<!--/* Sıralanabilir sütun başlığı */-->
+<th th:fragment="sortable(path, column, label)" scope="col" th:attr="aria-sort=${query.ariaSort(column)}">
+    <a th:href="@{${path}(q=${query.q},filter=${query.filter},sort=${column},dir=${query.nextDir(column)})}">
+        <span th:text="${label}">Sütun</span>
+        <svg th:if="${query.sort == column and query.dir == 'asc'}" th:insert="~{fragments/icon :: icon('arrow-up')}" class="icon"></svg>
+        <svg th:if="${query.sort == column and query.dir == 'desc'}" th:insert="~{fragments/icon :: icon('arrow-down')}" class="icon"></svg>
+    </a>
+</th>
+
+<!--/* Arama kutusu; filtre seçenekleri çağıran sayfadan gelir */-->
+<form th:fragment="search(path, hint, filterLabel, options)" class="list-toolbar" method="get" th:action="@{${path}}" role="search">
+    <input type="hidden" name="sort" th:value="${query.sort}">
+    <input type="hidden" name="dir" th:value="${query.dir}">
+    <div class="toolbar-search">
+        <label class="form-label" for="q">Arama</label>
+        <input class="form-control" type="search" id="q" name="q" th:value="${query.q}" th:placeholder="${hint}">
+    </div>
+    <div class="toolbar-filter">
+        <label class="form-label" for="filter" th:text="${filterLabel}">Filtre</label>
+        <select class="form-select" id="filter" name="filter" data-auto-submit><th:block th:replace="${options}"></th:block></select>
+    </div>
+    <button type="submit" class="btn btn-outline-primary"><svg th:replace="~{fragments/icon :: icon('search')}"></svg>Ara</button>
+    <a th:if="${query.filtered()}" class="btn btn-link" th:href="@{${path}}">Temizle</a>
+</form>
+
+<!--/* Satır işlemleri; canEdit ve canDelete role göre çağıran sayfada belirlenir */-->
+<div th:fragment="actions(path, id, name, canEdit, canDelete)" class="row-actions">
+    <a class="btn btn-sm btn-link" th:href="@{${path} + '/' + ${id}}" th:attr="aria-label=${name + ' detayı'}">Detay</a>
+    <a th:if="${canEdit}" class="btn btn-sm btn-link" th:href="@{${path} + '/' + ${id} + '/edit'}" th:attr="aria-label=${name + ' kaydını düzenle'}">Düzenle</a>
+    <button th:if="${canDelete}" type="button" class="btn btn-sm btn-link text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"
+            th:attr="data-delete-url=@{${path} + '/' + ${id} + '/delete'},data-name=${name},aria-label=${name + ' kaydını sil'}">Sil</button>
+</div>
+
+<div th:fragment="empty" class="empty-state">
+    <strong th:text="${query.filtered()} ? 'Eşleşen kayıt bulunamadı' : 'Henüz kayıt yok'">Kayıt yok</strong>
+    <p th:if="${query.filtered()}">Arama metnini değiştirin veya filtreyi temizleyin.</p>
+</div>
+
+<div th:fragment="pager(path)" class="list-footer">
+    <span th:text="'Toplam ' + ${page.totalElements} + ' kayıt'">Toplam 0 kayıt</span>
+    <nav th:if="${page.totalPages > 1}" class="d-flex align-items-center gap-2" aria-label="Sayfalar">
+        <a class="btn btn-outline-secondary" th:classappend="${page.first} ? 'disabled'" th:attr="aria-disabled=${page.first}"
+           th:href="@{${path}(q=${query.q},filter=${query.filter},sort=${query.sort},dir=${query.dir},page=${page.first ? 0 : page.number - 1})}">Önceki</a>
+        <span th:text="${page.number + 1} + ' / ' + ${page.totalPages}">1 / 1</span>
+        <a class="btn btn-outline-secondary" th:classappend="${page.last} ? 'disabled'" th:attr="aria-disabled=${page.last}"
+           th:href="@{${path}(q=${query.q},filter=${query.filter},sort=${query.sort},dir=${query.dir},page=${page.last ? page.number : page.number + 1})}">Sonraki</a>
+    </nav>
+</div>
+
+<!--/* Silme onayı; adresi ve kayıt adını app.js tıklanan düğmeden doldurur */-->
+<div th:fragment="deleteModal(note)" class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" method="post" th:action="@{/}">
+            <div class="modal-body p-4">
+                <h2 class="h5" id="deleteModalTitle">Kayıt silinsin mi?</h2>
+                <p class="mb-0"><strong data-delete-name></strong> kaydı kalıcı olarak silinecek. Bu işlem geri alınamaz.</p>
+                <p class="mb-0 mt-2 text-body-secondary" th:text="${note}">Not</p>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="btn btn-danger">Kaydı sil</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

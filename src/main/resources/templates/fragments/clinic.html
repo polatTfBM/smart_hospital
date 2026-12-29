@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* Randevu, muayene ve reçete ekranlarının ortak parçaları */-->
+
+<!--/* Etiketli uzun metin alanı; hata varsa altında gösterilir */-->
+<div th:fragment="longText(field, label, rows)" class="form-field form-field-wide">
+    <label class="form-label" th:for="${field}" th:text="${label}">Alan</label>
+    <textarea class="form-control" th:rows="${rows}" th:field="*{__${field}__}" th:errorclass="is-invalid" th:attr="aria-describedby=${field + '-error'}"></textarea>
+    <div class="invalid-feedback" th:id="${field + '-error'}" th:if="${#fields.hasErrors('__${field}__')}" th:errors="*{__${field}__}">Hata</div>
+</div>
+
+<!--/* Seçenekleri SelectOption listesi olan zorunlu form alanı */-->
+<div th:fragment="selectField(field, label, options)" class="form-field">
+    <label class="form-label" th:for="${field}"><span th:text="${label}">Alan</span><span aria-hidden="true"> *</span></label>
+    <select class="form-select" th:field="*{__${field}__}" th:errorclass="is-invalid" required th:attr="aria-describedby=${field + '-error'}">
+        <option value="">Seçiniz</option>
+        <option th:each="option : ${options}" th:value="${option.value}" th:text="${option.label}"></option>
+    </select>
+    <div class="invalid-feedback" th:id="${field + '-error'}" th:if="${#fields.hasErrors('__${field}__')}" th:errors="*{__${field}__}">Hata</div>
+</div>
+
+<!--/* Liste filtresi veya randevu adımı; değişince form kendiliğinden gönderilir */-->
+<div th:fragment="choice(name, label, options, selected, emptyLabel)" class="toolbar-filter">
+    <label class="form-label" th:for="${'choice-' + name}" th:text="${label}">Filtre</label>
+    <select class="form-select" th:id="${'choice-' + name}" th:name="${name}" data-auto-submit>
+        <option value="" th:text="${emptyLabel}">Tümü</option>
+        <option th:each="option : ${options}" th:value="${option.value}" th:text="${option.label}" th:selected="${option.value == selected?.toString()}"></option>
+    </select>
+</div>
+
+<span th:fragment="status(item)" class="badge rounded-pill" th:classappend="${item.statusClass()}" th:text="${item.statusName}">Durum</span>
+
+<!--/* Randevu iptal düğmesi; onay penceresini açar */-->
+<button th:fragment="cancelButton(basePath, item)" type="button" class="btn btn-sm btn-link text-danger" data-bs-toggle="modal" data-bs-target="#cancelModal"
+        th:attr="data-confirm-url=@{${basePath} + '/' + ${item.id} + '/cancel'},data-name=${item.dateLabel + ' ' + item.time.toString()},aria-label=${item.dateLabel + ' ' + item.time.toString() + ' randevusunu iptal et'}">İptal et</button>
+
+<div th:fragment="cancelModal" class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalTitle" aria-hidden="true" data-confirm-modal>
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" method="post" th:action="@{/}">
+            <div class="modal-body p-4">
+                <h2 class="h5" id="cancelModalTitle">Randevu iptal edilsin mi?</h2>
+                <p class="mb-0"><strong data-confirm-name></strong> randevusu iptal edilecek ve saat yeniden boşalacak.</p>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="btn btn-danger">Randevuyu iptal et</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!--/* Randevu listesinin sayfa geçişleri */-->
+<div th:fragment="appointmentPager" class="list-footer">
+    <span th:text="'Toplam ' + ${page.totalElements} + ' kayıt'">Toplam 0 kayıt</span>
+    <nav th:if="${page.totalPages > 1}" class="d-flex align-items-center gap-2" aria-label="Sayfalar">
+        <a th:unless="${page.first}" class="btn btn-outline-secondary" th:href="@{${query.pageUrl(basePath, page.number - 1)}}">Önceki</a>
+        <span th:text="${page.number + 1} + ' / ' + ${page.totalPages}">1 / 1</span>
+        <a th:unless="${page.last}" class="btn btn-outline-secondary" th:href="@{${query.pageUrl(basePath, page.number + 1)}}">Sonraki</a>
+    </nav>
+</div>
+
+<th th:fragment="dateHeader" scope="col" th:attr="aria-sort=${query.ascending() ? 'ascending' : 'descending'}">
+    <a th:href="@{${query.reverseUrl(basePath)}}"><span>Tarih ve saat</span>
+        <svg th:if="${query.ascending()}" th:insert="~{fragments/icon :: icon('arrow-up')}" class="icon"></svg>
+        <svg th:unless="${query.ascending()}" th:insert="~{fragments/icon :: icon('arrow-down')}" class="icon"></svg></a>
+</th>
+
+<div th:fragment="appointmentSearch(hint)" class="toolbar-search">
+    <input type="hidden" name="dir" th:value="${query.dir}">
+    <label class="form-label" for="q">Arama</label>
+    <input class="form-control" type="search" id="q" name="q" th:value="${query.q}" th:placeholder="${hint}">
+</div>
+
+<div th:fragment="dateFilter" class="toolbar-filter">
+    <label class="form-label" for="date">Tarih</label>
+    <input class="form-control" type="date" id="date" name="date" th:value="${query.date?.toString()}" data-auto-submit>
+</div>
+
+<th:block th:fragment="searchButtons">
+    <button type="submit" class="btn btn-outline-primary"><svg th:replace="~{fragments/icon :: icon('search')}"></svg>Ara</button>
+    <a th:if="${query.filtered()}" class="btn btn-link" th:href="@{${basePath}}">Temizle</a>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="light" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="page(title, active, content)">
+<!--/* Ortak sayfa düzeni. Kullanım: th:replace="~{fragments/layout :: page('Başlık', 'menü anahtarı', ~{::main})}" */-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | Smart Hospital'">Smart Hospital</title>
+    <script th:src="@{/js/theme.js}"></script>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/vendor/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<a class="visually-hidden-focusable skip-link" href="#content">İçeriğe geç</a>
+<div class="app-shell">
+    <aside th:replace="~{fragments/sidebar :: sidebar(${active})}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/navbar :: navbar}"></header>
+        <div id="content" class="app-content" tabindex="-1">
+            <main th:replace="${content}"></main>
+        </div>
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </div>
+</div>
+<div th:replace="~{fragments/messages :: toasts}"></div>
+<script th:src="@{/js/vendor/bootstrap.bundle.min.js}" defer></script>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

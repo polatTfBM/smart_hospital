@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Başvuru detayı', 'requests', ~{::main})}">
+<body>
+<main>
+    <a class="back-link" th:href="@{/appointments/requests}"><svg th:replace="~{fragments/icon :: icon('arrow-left')}"></svg>Listeye dön</a>
+    <div class="page-head"><h1 th:text="${item.patientName}">Hasta</h1>
+        <div class="head-actions">
+            <a th:if="${item.pending}" class="btn btn-primary" th:href="@{/appointments/new(requestId=${item.id},departmentId=${item.departmentId})}"><svg th:replace="~{fragments/icon :: icon('calendar-days')}"></svg>Randevu oluştur</a>
+            <a th:if="${item.appointmentId != null}" class="btn btn-primary" th:href="@{'/appointments/' + ${item.appointmentId}}">Randevuyu aç</a>
+        </div>
+    </div>
+    <div th:if="${item.pending and item.emergency}" class="alert alert-danger" role="alert">
+        Acil olabilecek belirti var. Hastayı hemen arayın ve 112'ye veya acil servise yönlendirin.
+    </div>
+    <section class="panel panel-form">
+        <dl class="detail-grid">
+            <div class="form-field-wide"><dt>Şikâyet</dt><dd class="long-text" th:text="${item.complaint}"></dd></div>
+            <div class="form-field-wide"><dt>Sistemin değerlendirmesi (tanı değildir)</dt><dd class="long-text" th:text="${item.evaluation}"></dd></div>
+            <div><dt>Öncelik</dt><dd><span class="badge rounded-pill" th:classappend="${item.urgencyClass()}" th:text="${item.urgency.databaseValue}"></span></dd></div>
+            <div><dt>Durum</dt><dd><span class="badge rounded-pill" th:classappend="${item.statusClass()}" th:text="${item.status}"></span></dd></div>
+            <div><dt>Şiddet</dt><dd th:text="${item.severity}"></dd></div>
+            <div><dt>Süre</dt><dd th:text="${item.durationDays} + ' gün'"></dd></div>
+            <div><dt>Önerilen bölüm</dt><dd th:text="${item.departmentName ?: 'Belirlenemedi'}"></dd></div>
+            <div><dt>Telefon</dt><dd th:text="${item.phone}"></dd></div>
+            <div><dt>Doğum tarihi</dt><dd th:text="${#temporals.format(item.birthDate, 'dd.MM.yyyy')}"></dd></div>
+            <div><dt>Cinsiyet</dt><dd th:text="${item.gender}"></dd></div>
+            <div><dt>Başvuru zamanı</dt><dd th:text="${#temporals.format(item.createdAt, 'dd.MM.yyyy HH:mm')}"></dd></div>
+            <div th:if="${item.resolvedAt != null}"><dt>Sonuçlanma zamanı</dt><dd th:text="${#temporals.format(item.resolvedAt, 'dd.MM.yyyy HH:mm')}"></dd></div>
+            <div th:if="${item.resolutionNote != null}" class="form-field-wide"><dt>Sonuç notu</dt><dd class="long-text" th:text="${item.resolutionNote}"></dd></div>
+        </dl>
+    </section>
+    <form th:if="${item.pending}" class="panel panel-form mt-3" method="post" th:action="@{'/appointments/requests/' + ${item.id} + '/close'}">
+        <h2 class="step-title">Randevu açmadan kapat</h2>
+        <label class="form-label" for="note">Hastaya gösterilecek not</label>
+        <textarea class="form-control" id="note" name="note" rows="3" maxlength="500" required></textarea>
+        <div class="form-buttons"><button type="submit" class="btn btn-outline-secondary">Başvuruyu kapat</button></div>
+    </form>
+</main>
+</body>
+</html>

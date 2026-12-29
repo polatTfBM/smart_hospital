@@ -1,0 +1,966 @@
+{
+  "emergencies": [
+    {
+      "label": "Göğüs ağrısı veya baskısı",
+      "phrases": [
+        "gogus|gogs agri|baski|sikis|sanci|bati|daral|agirl",
+        "sol kol$|kolum|kola|koluma agri|sizi|vur ter",
+        "kalbim|kalp agri|sikis|sanci",
+        "kalp krizi"
+      ]
+    },
+    {
+      "label": "Nefes almada güçlük",
+      "phrases": [
+        "nefes alam|darlig|darali|yetmiyor|yetmez|kesil|tikan",
+        "nefessiz",
+        "nefes nefese",
+        "nefes almak|almakta|alirken zor|guc|zorla",
+        "soluk|solug|solun alam|kesil|daral|yetmiyor",
+        "boguluyor",
+        "solunum guclug|sikinti"
+      ]
+    },
+    {
+      "label": "İnme belirtisi",
+      "phrases": [
+        "yuz|yuzum|agzim|agzi kay|carpil",
+        "konusam",
+        "konusma|konusurken bozul|pelte|zorla|kelime",
+        "kelime topar|bulam|cikaram",
+        "yuz|yuzum uyus",
+        "sag|sol taraf|yan|yarim uyus|tutmuyor",
+        "felc",
+        "inme$",
+        "kolum|bacagim tutmuyor|oynatam|kaldiram",
+        "kolum|bacagim hareket ettirem|etmiyor"
+      ]
+    },
+    {
+      "label": "Bilinç kaybı veya nöbet",
+      "phrases": [
+        "bayil",
+        "bilinc",
+        "suur",
+        "nobet gecir",
+        "havale",
+        "sara nobet"
+      ]
+    },
+    {
+      "label": "Ağır kanama",
+      "phrases": [
+        "kanama durm",
+        "kan durm",
+        "cok|asiri|siddetli kaniyor|kanama",
+        "kan kus",
+        "kusmug|kusmuk kan",
+        "siyah diski|kaka",
+        "diski|kaka siyah",
+        "fiskir"
+      ]
+    },
+    {
+      "label": "Zehirlenme veya aşırı doz",
+      "phrases": [
+        "zehirlen",
+        "asiri doz",
+        "cok|fazla ilac ictim|aldim|yuttum",
+        "camasir suyu|suyunu",
+        "deterjan ic|yut"
+      ]
+    },
+    {
+      "label": "Kendine zarar verme düşüncesi",
+      "phrases": [
+        "intihar",
+        "kendimi oldur",
+        "olmek ist",
+        "yasamak istem",
+        "kendime zarar",
+        "canima kiy"
+      ]
+    },
+    {
+      "label": "Ağır alerjik tepki",
+      "phrases": [
+        "dilim|dil$|dudag|dudak|yuzum sis",
+        "ari$|bocek soktu|sokmasi sis",
+        "her yerim sis",
+        "alerjik sok",
+        "anafila"
+      ]
+    },
+    {
+      "label": "Ağır yaralanma",
+      "phrases": [
+        "trafik kaza",
+        "kaza gecir",
+        "araba|arac carpt",
+        "yuksekten dus",
+        "kemik|kemig cikt|goru",
+        "derin kes",
+        "bicak",
+        "silah",
+        "kafa|kafami|basimi carpt|vurdum"
+      ]
+    },
+    {
+      "label": "Ani görme kaybı",
+      "phrases": [
+        "aniden|birden|ani goremi|goreme|gorme",
+        "gorme kayb",
+        "gozum gormuyor",
+        "kor oldum"
+      ]
+    },
+    {
+      "label": "Ense sertliği",
+      "phrases": [
+        "ense|ensem sert|tutul ates",
+        "ates ense sert"
+      ]
+    },
+    {
+      "label": "Aniden başlayan çok şiddetli baş ağrısı",
+      "phrases": [
+        "aniden|birden|ani siddetli bas",
+        "hayatimin siddetli bas",
+        "dayanilmaz bas"
+      ]
+    }
+  ],
+  "serious": [
+    {
+      "label": "Ele gelen kitle",
+      "department": "Genel Cerrahi",
+      "phrases": [
+        "kitle",
+        "yumru",
+        "memem|meme|memede sert|sislik|sis"
+      ]
+    },
+    {
+      "label": "İsteksiz kilo kaybı",
+      "department": "İç Hastalıkları",
+      "phrases": [
+        "kilo kayb|kaybet|kaybed",
+        "istemeden|sebepsiz|nedensiz kilo",
+        "kilo verdim|veriyorum istem|sebepsiz"
+      ]
+    },
+    {
+      "label": "Dışkıda kan",
+      "department": "Gastroenteroloji",
+      "phrases": [
+        "diski|kaka|tuvalet|gaita kan$|kanli|kanama|kan",
+        "makat kan"
+      ]
+    },
+    {
+      "label": "İdrarda kan",
+      "department": "Üroloji",
+      "phrases": [
+        "idrar|cis kan$|kanli|kanama|kan"
+      ]
+    },
+    {
+      "label": "Kanlı balgam",
+      "department": "Göğüs Hastalıkları",
+      "phrases": [
+        "balgam|oksur kan$|kanli|kan",
+        "kanli balgam"
+      ]
+    },
+    {
+      "label": "Uyuşma veya güç kaybı",
+      "department": "Nöroloji",
+      "phrases": [
+        "uyus",
+        "guc kayb",
+        "gucsuz",
+        "karincalan",
+        "cift gor"
+      ]
+    },
+    {
+      "label": "Sarılık",
+      "department": "Gastroenteroloji",
+      "phrases": [
+        "sarilik",
+        "sarardi|sarariyor|sararma"
+      ]
+    },
+    {
+      "label": "Düşmeyen veya yüksek ateş",
+      "department": "Enfeksiyon Hastalıkları",
+      "phrases": [
+        "ates 39|40|41",
+        "39|40|41 ates|derece",
+        "ates dusmuyor|dusmedi",
+        "yuksek ates"
+      ]
+    },
+    {
+      "label": "Çarpıntı",
+      "department": "Kardiyoloji",
+      "phrases": [
+        "carpinti~",
+        "kalbim hizli|carpiyor|duzensiz|tekliyor"
+      ]
+    },
+    {
+      "label": "Kırık şüphesi",
+      "department": "Ortopedi ve Travmatoloji",
+      "phrases": [
+        "kirildi|kirik|kirdim",
+        "ustune basam",
+        "yuruyem"
+      ]
+    },
+    {
+      "label": "Gebelik",
+      "department": "Kadın Hastalıkları ve Doğum",
+      "phrases": [
+        "hamile",
+        "gebe"
+      ]
+    },
+    {
+      "label": "Solunum şikâyeti",
+      "department": "Göğüs Hastalıkları",
+      "phrases": [
+        "nefes",
+        "soluk al",
+        "solunum"
+      ]
+    },
+    {
+      "label": "Kanama",
+      "department": "İç Hastalıkları",
+      "phrases": [
+        "kanama",
+        "kaniyor",
+        "kanadi",
+        "kanli",
+        "kan gel|tukur|gor|var$|cik"
+      ]
+    },
+    {
+      "label": "Sol kolda ağrı",
+      "department": "Kardiyoloji",
+      "phrases": [
+        "sol kol$|kolum|kolda agri|sizi"
+      ]
+    },
+    {
+      "label": "Karnın sağ alt bölümünde ağrı",
+      "department": "Genel Cerrahi",
+      "phrases": [
+        "sag alt taraf|kisim|karin|karn|agri"
+      ]
+    },
+    {
+      "label": "Şiddetli ağrı",
+      "department": null,
+      "phrases": [
+        "siddetli|dayanilmaz agri|sanci|bas|karin|karn"
+      ]
+    },
+    {
+      "label": "Yanık",
+      "department": "Dermatoloji",
+      "phrases": [
+        "yanik",
+        "kaynar su",
+        "elim|kolum|bacag|ayag|parmag yandi|yakt"
+      ]
+    },
+    {
+      "label": "Hayvan veya kene ısırığı",
+      "department": "Enfeksiyon Hastalıkları",
+      "phrases": [
+        "isirdi|isirig",
+        "tirmala",
+        "kene"
+      ]
+    },
+    {
+      "label": "Kanser öyküsü",
+      "department": "İç Hastalıkları",
+      "phrases": [
+        "kanser",
+        "tumor",
+        "kemoterapi"
+      ]
+    }
+  ],
+  "symptoms": {
+    "burun_akintisi": {
+      "label": "Burun akıntısı veya tıkanıklığı",
+      "phrases": [
+        "burun|burnum aki|aka|tikan|tikal",
+        "nezle",
+        "burun|burnum dolu"
+      ]
+    },
+    "hapsirma": {
+      "label": "Hapşırma",
+      "phrases": [
+        "hapsir~",
+        "hapsur",
+        "aksir"
+      ]
+    },
+    "bogaz_agrisi": {
+      "label": "Boğaz ağrısı",
+      "phrases": [
+        "bogaz agri|sizi|sanci|aci$|aciyor|zonk|yan|sis|gicik",
+        "yutkun",
+        "yutma|yutarken guc|zor|agri",
+        "bademcik~",
+        "farenjit"
+      ]
+    },
+    "oksuruk": {
+      "label": "Öksürük",
+      "phrases": [
+        "oksur~",
+        "balgam"
+      ]
+    },
+    "hirilti": {
+      "label": "Hırıltı",
+      "phrases": [
+        "hirilti",
+        "hisilti",
+        "astim"
+      ]
+    },
+    "ates": {
+      "label": "Ateş",
+      "phrases": [
+        "ates$|atesi|atesim|atesli|ateslen",
+        "titreme",
+        "usume"
+      ]
+    },
+    "halsizlik": {
+      "label": "Halsizlik",
+      "phrases": [
+        "halsiz",
+        "yorgun",
+        "bitkin",
+        "yorul",
+        "kirgin"
+      ]
+    },
+    "grip": {
+      "label": "Grip belirtileri",
+      "phrases": [
+        "grip",
+        "usut",
+        "soguk algin"
+      ]
+    },
+    "alerji": {
+      "label": "Alerji",
+      "phrases": [
+        "alerji",
+        "polen",
+        "bahar nezle"
+      ]
+    },
+    "sinus": {
+      "label": "Yüzde dolgunluk",
+      "phrases": [
+        "sinuz~",
+        "geniz",
+        "yuz|yuzum|alnim|alin dolgun|basinc|agri"
+      ]
+    },
+    "kulak": {
+      "label": "Kulak şikâyeti",
+      "phrases": [
+        "kulak|kulag agri|sizi|sanci|aci$|aciyor|zonk|tikan|cinla|akinti|kasin|ugul",
+        "isitme|duyma az|azal"
+      ]
+    },
+    "ses": {
+      "label": "Ses kısıklığı",
+      "phrases": [
+        "ses|sesim kisi"
+      ]
+    },
+    "bas_agrisi": {
+      "label": "Baş ağrısı",
+      "phrases": [
+        "basim|basi$|bas$|basin$|basta$ agri|sizi|sanci|aci$|aciyor|zonk",
+        "migren~"
+      ]
+    },
+    "isik": {
+      "label": "Işığa veya sese duyarlılık",
+      "phrases": [
+        "isik|isig|ses|sese rahatsiz|duyarli|hassas"
+      ]
+    },
+    "bas_donmesi": {
+      "label": "Baş dönmesi",
+      "phrases": [
+        "basim|basi$|bas$|basin$|basta$ don",
+        "vertigo",
+        "dengem|denge kayb|bozul"
+      ]
+    },
+    "goz_kizariklik": {
+      "label": "Göz kızarıklığı veya akıntısı",
+      "phrases": [
+        "goz kizar|akinti|capak|sulan|yan|kasin|kuru|batma|bati",
+        "konjonktiv"
+      ]
+    },
+    "gorme": {
+      "label": "Bulanık görme",
+      "phrases": [
+        "bulanik gor",
+        "uzag|uzak|yakin|yazi|tabela gorem|okuyam|secem",
+        "gozluk|lens",
+        "miyop|astigmat|hipermetrop"
+      ]
+    },
+    "cilt": {
+      "label": "Ciltte kaşıntı veya döküntü",
+      "phrases": [
+        "kasinti~",
+        "kasiniyor",
+        "dokuntu~",
+        "egzama",
+        "kurdesen",
+        "mantar",
+        "cilt|cildim|deri|derim kizar|kuru|soyul|leke",
+        "pullan"
+      ]
+    },
+    "akne": {
+      "label": "Sivilce",
+      "phrases": [
+        "sivilce~",
+        "akne",
+        "siyah nokta"
+      ]
+    },
+    "sac": {
+      "label": "Saç dökülmesi",
+      "phrases": [
+        "sac dokul",
+        "saclarim dokul",
+        "sacim dokul"
+      ]
+    },
+    "burkulma": {
+      "label": "Burkulma veya incinme",
+      "phrases": [
+        "burk",
+        "incin",
+        "ayak bileg|bilek|bilegim agri|sizi|sanci|aci$|aciyor|zonk|sis"
+      ]
+    },
+    "diz": {
+      "label": "Diz ağrısı",
+      "phrases": [
+        "diz$|dizim|dizler|dizde agri|sizi|sanci|aci$|aciyor|zonk|sis|ses",
+        "menisk"
+      ]
+    },
+    "omuz": {
+      "label": "Omuz veya kalça ağrısı",
+      "phrases": [
+        "omuz|omzum|kalca|dirsek|dirseg agri|sizi|sanci|aci$|aciyor|zonk"
+      ]
+    },
+    "bel": {
+      "label": "Bel ağrısı",
+      "phrases": [
+        "bel$|belim|belde|beli$ agri|sizi|sanci|aci$|aciyor|zonk|tutul",
+        "bel fitig",
+        "fitik bel"
+      ]
+    },
+    "boyun": {
+      "label": "Boyun veya sırt ağrısı",
+      "phrases": [
+        "boyun|boynum|sirt|sirtim agri|sizi|sanci|aci$|aciyor|zonk|tutul",
+        "kas$|kaslar|kasim agri|tutul",
+        "kulunc"
+      ]
+    },
+    "eklem": {
+      "label": "Eklemlerde sabah tutukluğu",
+      "phrases": [
+        "sabah tutuk",
+        "eklem agri|sizi|sanci|aci$|aciyor|zonk|sis",
+        "romatizma",
+        "parmak eklem"
+      ]
+    },
+    "idrar": {
+      "label": "İdrar yaparken yanma",
+      "phrases": [
+        "idrar|cis|iserken yan|agri|sizi|sanci|aci$|aciyor|zonk|siz",
+        "sistit"
+      ]
+    },
+    "sik_idrar": {
+      "label": "Sık idrara çıkma",
+      "phrases": [
+        "sik idrar|tuvalet|ciseye|iseme",
+        "sik sik idrar|tuvalet|cis"
+      ]
+    },
+    "adet": {
+      "label": "Adet düzensizliği veya kadın sağlığı",
+      "phrases": [
+        "adet|regl duzensiz|gecik|agri|sizi|sanci|aci$|aciyor|zonk|kesil",
+        "vajina",
+        "jinekolo",
+        "kadin dogum",
+        "menopoz"
+      ]
+    },
+    "kaygi": {
+      "label": "Kaygı veya gerginlik",
+      "phrases": [
+        "kaygi",
+        "endise",
+        "panik",
+        "gergin",
+        "stres",
+        "sinirli",
+        "takinti"
+      ]
+    },
+    "uyku": {
+      "label": "Uyku sorunu",
+      "phrases": [
+        "uyku sorun|duzen|bozuk|problem",
+        "uykusuz",
+        "uyuyam"
+      ]
+    },
+    "moral": {
+      "label": "Mutsuzluk veya isteksizlik",
+      "phrases": [
+        "mutsuz",
+        "isteksiz",
+        "depres",
+        "moralim bozuk",
+        "aglamak",
+        "karamsar"
+      ]
+    },
+    "mide_yanma": {
+      "label": "Mide yanması",
+      "phrases": [
+        "mide yan|eksi",
+        "reflu",
+        "gogus|gogs yan",
+        "agzim|agzima eksi|aci su",
+        "gegir"
+      ]
+    },
+    "mide_agri": {
+      "label": "Mide ağrısı veya şişkinlik",
+      "phrases": [
+        "mide agri|sizi|sanci|aci$|aciyor|zonk|sis",
+        "gastrit",
+        "hazimsiz",
+        "siskinlik",
+        "sindirim"
+      ]
+    },
+    "bulanti": {
+      "label": "Bulantı veya kusma",
+      "phrases": [
+        "bulanti",
+        "bulaniyor",
+        "kusma",
+        "kustum",
+        "kusuyor"
+      ]
+    },
+    "ishal": {
+      "label": "İshal",
+      "phrases": [
+        "ishal",
+        "sulu diski|kaka"
+      ]
+    },
+    "kabiz": {
+      "label": "Kabızlık",
+      "phrases": [
+        "kabiz",
+        "tuvalete cikam"
+      ]
+    },
+    "karin": {
+      "label": "Karın ağrısı",
+      "phrases": [
+        "karin|karn agri|sizi|sanci|aci$|aciyor|zonk|kramp"
+      ]
+    },
+    "seker": {
+      "label": "Çok su içme veya şeker yüksekliği",
+      "phrases": [
+        "cok su ic",
+        "seker yuksek|hasta|olcum",
+        "sekerim yuksek|cikti",
+        "diyabet",
+        "agiz|agzim kuru"
+      ]
+    },
+    "tiroit": {
+      "label": "Tiroit şikâyeti",
+      "phrases": [
+        "tiroit",
+        "tiroid",
+        "guatr",
+        "kilo aldim|aliyorum"
+      ]
+    },
+    "tansiyon": {
+      "label": "Tansiyon yüksekliği",
+      "phrases": [
+        "tansiyon~"
+      ]
+    },
+    "fitik": {
+      "label": "Kasık fıtığı",
+      "phrases": [
+        "kasik|kasig sis|agri|sizi|sanci|aci$|aciyor|zonk|fitik",
+        "fitik"
+      ]
+    },
+    "bobrek": {
+      "label": "Böbrek şikâyeti",
+      "phrases": [
+        "bobrek|bobreg agri|sizi|sanci|aci$|aciyor|zonk|tas|kum",
+        "yan$|yanim agri"
+      ]
+    },
+    "dis_agri": {
+      "label": "Diş veya diş eti şikâyeti",
+      "phrases": [
+        "dis$|disim|disi$|disler|disin agri|sizi|sanci|aci$|aciyor|zonk|curu|kiril|sizla|kana|cek|dolgu",
+        "dis eti|etim",
+        "curuk",
+        "agiz|agzim yara|aft"
+      ]
+    },
+    "kontrol": {
+      "label": "Genel kontrol",
+      "phrases": [
+        "check up",
+        "checkup",
+        "genel kontrol|muayene",
+        "kan tahlil",
+        "rapor",
+        "asi$|asi olmak"
+      ]
+    }
+  },
+  "conditions": [
+    {
+      "name": "Soğuk algınlığı veya grip",
+      "department": "Aile Hekimliği",
+      "maxDays": 14,
+      "weights": {
+        "burun_akintisi": 3,
+        "hapsirma": 3,
+        "bogaz_agrisi": 2,
+        "oksuruk": 2,
+        "ates": 2,
+        "halsizlik": 1,
+        "grip": 4,
+        "bas_agrisi": 1
+      }
+    },
+    {
+      "name": "Boğaz enfeksiyonu",
+      "department": "Kulak Burun Boğaz",
+      "maxDays": 14,
+      "weights": {
+        "bogaz_agrisi": 3,
+        "ses": 3,
+        "ates": 1
+      }
+    },
+    {
+      "name": "Sinüzit",
+      "department": "Kulak Burun Boğaz",
+      "maxDays": 30,
+      "weights": {
+        "sinus": 4,
+        "burun_akintisi": 1,
+        "bas_agrisi": 1
+      }
+    },
+    {
+      "name": "Kulak enfeksiyonu veya tıkanıklığı",
+      "department": "Kulak Burun Boğaz",
+      "maxDays": 30,
+      "weights": {
+        "kulak": 4,
+        "ates": 1
+      }
+    },
+    {
+      "name": "Alerjik nezle",
+      "department": "Aile Hekimliği",
+      "maxDays": 180,
+      "weights": {
+        "alerji": 3,
+        "hapsirma": 3,
+        "burun_akintisi": 2,
+        "goz_kizariklik": 1
+      }
+    },
+    {
+      "name": "Bronşit",
+      "department": "Göğüs Hastalıkları",
+      "maxDays": 21,
+      "weights": {
+        "oksuruk": 3,
+        "hirilti": 3,
+        "halsizlik": 1
+      }
+    },
+    {
+      "name": "Gerilim tipi baş ağrısı veya migren",
+      "department": "Nöroloji",
+      "maxDays": 60,
+      "weights": {
+        "bas_agrisi": 3,
+        "isik": 2,
+        "bulanti": 1,
+        "bas_donmesi": 2,
+        "boyun": 1
+      }
+    },
+    {
+      "name": "Baş dönmesi",
+      "department": "Nöroloji",
+      "maxDays": 30,
+      "weights": {
+        "bas_donmesi": 3,
+        "bulanti": 1
+      }
+    },
+    {
+      "name": "Göz iltihabı veya göz kuruluğu",
+      "department": "Göz Hastalıkları",
+      "maxDays": 30,
+      "weights": {
+        "goz_kizariklik": 3,
+        "gorme": 2,
+        "cilt": 1
+      }
+    },
+    {
+      "name": "Gözlük ihtiyacı (kırma kusuru)",
+      "department": "Göz Hastalıkları",
+      "maxDays": 730,
+      "weights": {
+        "gorme": 3,
+        "bas_agrisi": 1,
+        "goz_kizariklik": 1
+      }
+    },
+    {
+      "name": "Cilt alerjisi veya egzama",
+      "department": "Dermatoloji",
+      "maxDays": 180,
+      "weights": {
+        "cilt": 3,
+        "alerji": 2
+      }
+    },
+    {
+      "name": "Akne",
+      "department": "Dermatoloji",
+      "maxDays": 1825,
+      "weights": {
+        "akne": 4,
+        "cilt": 1
+      }
+    },
+    {
+      "name": "Saç dökülmesi",
+      "department": "Dermatoloji",
+      "maxDays": 730,
+      "weights": {
+        "sac": 4,
+        "cilt": 1,
+        "halsizlik": 1
+      }
+    },
+    {
+      "name": "Burkulma veya incinme",
+      "department": "Ortopedi ve Travmatoloji",
+      "maxDays": 30,
+      "weights": {
+        "burkulma": 4,
+        "diz": 2
+      }
+    },
+    {
+      "name": "Eklem ağrısı",
+      "department": "Ortopedi ve Travmatoloji",
+      "maxDays": 180,
+      "weights": {
+        "diz": 4,
+        "omuz": 4,
+        "eklem": 1
+      }
+    },
+    {
+      "name": "Kas kaynaklı bel, boyun veya sırt ağrısı",
+      "department": "Fizik Tedavi ve Rehabilitasyon",
+      "maxDays": 90,
+      "weights": {
+        "bel": 4,
+        "boyun": 4
+      }
+    },
+    {
+      "name": "Eklem iltihabı (romatizmal)",
+      "department": "Romatoloji",
+      "maxDays": 180,
+      "weights": {
+        "eklem": 4,
+        "diz": 1,
+        "omuz": 1,
+        "halsizlik": 1
+      }
+    },
+    {
+      "name": "İdrar yolu enfeksiyonu",
+      "department": "Üroloji",
+      "maxDays": 14,
+      "weights": {
+        "idrar": 4,
+        "sik_idrar": 3,
+        "ates": 1,
+        "karin": 1
+      }
+    },
+    {
+      "name": "Adet düzensizliği veya jinekolojik kontrol",
+      "department": "Kadın Hastalıkları ve Doğum",
+      "maxDays": 180,
+      "weights": {
+        "adet": 4,
+        "karin": 1
+      }
+    },
+    {
+      "name": "Kaygı veya uyku sorunu",
+      "department": "Psikiyatri",
+      "maxDays": 365,
+      "weights": {
+        "kaygi": 3,
+        "uyku": 3,
+        "moral": 3,
+        "halsizlik": 1
+      }
+    },
+    {
+      "name": "Reflü veya gastrit",
+      "department": "Gastroenteroloji",
+      "maxDays": 90,
+      "weights": {
+        "mide_yanma": 4,
+        "mide_agri": 4,
+        "bulanti": 1,
+        "karin": 1
+      }
+    },
+    {
+      "name": "Mide bağırsak enfeksiyonu",
+      "department": "Enfeksiyon Hastalıkları",
+      "maxDays": 5,
+      "weights": {
+        "ishal": 4,
+        "bulanti": 2,
+        "mide_agri": 1
+      }
+    },
+    {
+      "name": "Kabızlık",
+      "department": "Gastroenteroloji",
+      "maxDays": 30,
+      "weights": {
+        "kabiz": 4,
+        "karin": 1,
+        "mide_agri": 1
+      }
+    },
+    {
+      "name": "Şeker veya tiroit kontrolü",
+      "department": "Endokrinoloji",
+      "maxDays": 365,
+      "weights": {
+        "seker": 4,
+        "tiroit": 4,
+        "sik_idrar": 2,
+        "halsizlik": 1,
+        "sac": 1
+      }
+    },
+    {
+      "name": "Tansiyon kontrolü",
+      "department": "Kardiyoloji",
+      "maxDays": 365,
+      "weights": {
+        "tansiyon": 4,
+        "bas_agrisi": 1,
+        "bas_donmesi": 1
+      }
+    },
+    {
+      "name": "Kasık fıtığı",
+      "department": "Genel Cerrahi",
+      "maxDays": 90,
+      "weights": {
+        "fitik": 4
+      }
+    },
+    {
+      "name": "Böbrek taşı veya kumu",
+      "department": "Nefroloji",
+      "maxDays": 14,
+      "weights": {
+        "bobrek": 4,
+        "idrar": 1,
+        "bulanti": 1
+      }
+    },
+    {
+      "name": "Diş çürüğü veya diş eti sorunu",
+      "department": "Ağız ve Diş Sağlığı",
+      "maxDays": 90,
+      "weights": {
+        "dis_agri": 4
+      }
+    },
+    {
+      "name": "Genel sağlık kontrolü",
+      "department": "Aile Hekimliği",
+      "maxDays": 3650,
+      "weights": {
+        "kontrol": 3,
+        "halsizlik": 2
+      }
+    }
+  ]
+}

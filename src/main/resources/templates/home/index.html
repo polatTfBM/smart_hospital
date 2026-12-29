@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: page('Ana sayfa', 'home', ~{::main})}">
+<body>
+<main>
+    <div class="page-head">
+        <div><h1>Hoş geldiniz, <span sec:authentication="name">kullanıcı</span></h1>
+            <p><span th:text="${role.displayName}">Rol</span> hesabıyla giriş yaptınız.</p></div>
+        <div class="head-actions">
+            <a th:each="action : ${dashboard.actions}" class="btn" th:classappend="${action.primary} ? 'btn-primary' : 'btn-outline-primary'" th:href="@{${action.url}}">
+                <svg th:replace="~{fragments/icon :: icon(${action.icon})}"></svg><span th:text="${action.label}">Kısayol</span></a>
+        </div>
+    </div>
+
+    <ul class="stat-grid" aria-label="Özet sayılar">
+        <li th:each="card : ${dashboard.cards}" class="panel stat-card">
+            <span class="stat-icon"><svg th:replace="~{fragments/icon :: icon(${card.icon})}"></svg></span>
+            <div>
+                <strong class="stat-value" th:text="${#numbers.formatInteger(card.value, 1, 'POINT')}">0</strong>
+                <a th:if="${card.url}" class="stretched-link" th:href="@{${card.url}}" th:text="${card.label}">Kart</a>
+                <span th:unless="${card.url}" th:text="${card.label}">Kart</span>
+                <small th:if="${card.note}" th:text="${card.note}">Not</small>
+            </div>
+        </li>
+    </ul>
+
+    <div class="dash-grid">
+        <section th:each="section : ${dashboard.sections}" class="panel dash-panel">
+            <div class="dash-head"><h2 th:text="${section.title}">Liste</h2>
+                <a th:href="@{${section.url}}" th:attr="aria-label=${section.title + ', tümünü gör'}">Tümünü gör</a></div>
+            <ul th:unless="${section.rows.empty}" class="line-list">
+                <li th:each="row : ${section.rows}">
+                    <div><a th:href="@{${row.url}}" th:text="${row.title}">Kayıt</a><span th:text="${row.detail}">Ayrıntı</span></div>
+                    <span th:if="${row.badge}" class="badge rounded-pill" th:classappend="${row.badgeClass}" th:text="${row.badge}">Durum</span>
+                </li>
+            </ul>
+            <p th:if="${section.rows.empty}" class="dash-empty" th:text="${section.emptyText}">Kayıt yok.</p>
+        </section>
+    </div>
+
+    <th:block th:unless="${dashboard.charts.empty}">
+        <h2 class="section-title">Grafikler</h2>
+        <div class="dash-grid">
+            <!--/* Grafik, altındaki tablodan çizilir; JavaScript kapalıysa sayılar tablodan okunur */-->
+            <section th:each="chart : ${dashboard.charts}" class="panel dash-panel" th:attr="data-chart=${chart.horizontal ? 'horizontal' : 'vertical'}">
+                <div class="dash-head"><div><h3 th:text="${chart.title}">Grafik</h3><p th:text="${chart.note}">Kapsam</p></div></div>
+                <p th:unless="${chart.hasData()}" class="dash-empty">Bu dönemde gösterilecek kayıt yok.</p>
+                <th:block th:if="${chart.hasData()}">
+                    <div class="chart-box" hidden><canvas role="img" th:attr="aria-label=${chart.title + '. Sayılar aşağıdaki tabloda.'}"></canvas></div>
+                    <details class="chart-table" open>
+                        <summary>Tablo olarak göster</summary>
+                        <table class="table table-sm">
+                            <thead><tr><th scope="col" th:text="${chart.labelHeader}">Ad</th><th scope="col" class="text-end" th:text="${chart.valueHeader}">Sayı</th></tr></thead>
+                            <tbody><tr th:each="point : ${chart.points}"><th scope="row" th:text="${point.label}">Ad</th><td class="text-end" th:text="${point.value}">0</td></tr></tbody>
+                        </table>
+                    </details>
+                </th:block>
+            </section>
+        </div>
+        <script th:src="@{/js/vendor/chart.umd.min.js}" defer></script>
+        <script th:src="@{/js/dashboard.js}" defer></script>
+    </th:block>
+</main>
+</body>
+</html>
